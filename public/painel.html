@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Painel - Pop Divas Shop</title>
+    <link rel="shortcut icon" href="/img/logo.png" type="image/x-icon">
+    
+    <!-- CSS DO USUÁRIO (Onde colamos o código acima) -->
+    <link rel="stylesheet" href="/css/Pop Divas Shop.css">
+    <link rel="stylesheet" href="/css/acessibilidade.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <style>
+        /* CSS Específico do Layout do Painel */
+        .painel-container {
+            display: flex;
+            max-width: 1200px;
+            margin: 40px auto;
+            gap: 30px;
+            padding: 0 20px;
+            min-height: 60vh;
+        }
+        .painel-sidebar {
+            flex-basis: 250px;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            height: fit-content;
+        }
+        .painel-sidebar h3 { margin-top: 0; color: #000; border-bottom: 2px solid #F1C27D; padding-bottom: 10px; }
+        .painel-sidebar a {
+            display: block; padding: 12px; color: #333; text-decoration: none; border-bottom: 1px solid #eee; transition: 0.3s;
+        }
+        .painel-sidebar a:hover, .painel-sidebar a.active {
+            background-color: #F1C27D; color: #000; font-weight: bold; border-radius: 4px;
+        }
+        .painel-content {
+            flex-grow: 1; background-color: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        /* Tabelas */
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { padding: 12px; border-bottom: 1px solid #ddd; text-align: left; }
+        th { background-color: #000; color: #F1C27D; }
+        .foto-perfil-grande { width: 120px; height: 120px; border-radius: 50%; border: 4px solid #F1C27D; object-fit: cover; margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+
+    <!-- MENU DO TOPO -->
+    <nav>
+        <ul>
+            <li><a href="/Pop Divas Shop.html"><img src="/img/logo.png" alt="Logo" width="50"></a></li>
+            <li><a href="/Pop Divas Shop.html">Home</a></li>
+              <li class="dropdown">
+    <a href="#artistas" class="dropbtn">Artistas</a>
+    <!-- ADICIONE O ID="artists-dropdown" AQUI -->
+    <ul class="dropdown-content" id="artists-dropdown">
+        <li><a href="#">Carregando...</a></li>
+    </ul>
+</li>
+            <li><a href="/sobre.html">Sobre Nós</a></li>
+<li>
+    <a href="/carrinho.html" title="Meu Carrinho">
+        <i class="fa-solid fa-cart-shopping" style="font-size: 20px;"></i>
+    </a>
+</li>
+            
+            <!-- Auth.js vai trocar isso pela foto -->
+            <li><a href="/login.html"><button class="btn-login">Login</button></a></li>
+        </ul>
+    </nav>
+
+    <!-- ÁREA CENTRAL -->
+    <main class="painel-container">
+        
+        <!-- Lateral -->
+        <aside class="painel-sidebar">
+            <h3>Minha Conta</h3>
+            <a href="#" class="tab-link active" onclick="mostrarAba('dados-cliente', event)">Meus Dados</a>
+            <a href="#" class="tab-link" onclick="mostrarAba('lista-pedidos', event)">Meus Pedidos</a>
+            <a href="/carrinho.html">Ir para o Carrinho</a>
+            <a href="/logout" style="color: red;">Sair</a>
+        </aside>
+
+        <!-- Conteúdo -->
+        <section class="painel-content">
+            
+            <!-- Aba Dados -->
+            <div id="dados-cliente" class="tab-content">
+                <h2 style="font-family: 'Playfair Display', serif;">Meus Dados</h2>
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <img id="foto-perfil-display" src="/img/default-avatar.png" alt="Foto" class="foto-perfil-grande">
+                </div>
+                <p><strong>Nome:</strong> <span id="nome-usuario">Carregando...</span></p>
+                <p><strong>Email:</strong> <span id="email-usuario">Carregando...</span></p>
+                <br>
+                <a href="/meu-perfil" class="btn-login" style="text-decoration: none; font-size: 14px; color: black;">Editar Perfil / Trocar Foto</a>
+            </div>
+
+            <!-- Aba Pedidos -->
+            <div id="lista-pedidos" class="tab-content" style="display: none;">
+                <h2 style="font-family: 'Playfair Display', serif;">Histórico de Pedidos</h2>
+                <div id="tabela-pedidos-container">Carregando pedidos...</div>
+            </div>
+
+        </section>
+    </main>
+    
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>Contato</h4>
+                <p>Email: popdivasshop@gmail.com</p>
+                <p>Telefone: (19)34487-4576</p>
+            </div>
+
+            <div class="footer-section">
+                <h4>Endereço</h4>
+                <p>Loja 1</p>
+                <p>Endereço: Rua Bela Cintra, 222 - Avenida Paulista<br>São Paulo-SP</p>
+                <br>
+                <p>Loja 2</p>
+                <p>Endereço: Rua Maria Monteiro, 424 - Cambuí<br>Campinas-SP</p>
+            </div>
+
+            <div class="footer-section">
+                <h4>Siga-nos</h4>
+               <div class="social-links">
+    <!-- Facebook -->
+    <a href="https://www.facebook.com/profile.php?id=61569822038525" target="_blank" title="Facebook">
+        <i class="fa-brands fa-facebook"></i>
+    </a>
+    <!-- Instagram -->
+    <a href="https://www.instagram.com/popdivasshop/" target="_blank" title="Instagram">
+        <i class="fa-brands fa-instagram"></i>
+    </a>
+    <!-- Twitter/X -->
+    <a href="https://x.com/PopDivasShop" target="_blank" title="Twitter/X">
+        <i class="fa-brands fa-x-twitter"></i>
+    </a>
+</div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy;2025 Pop Divas Shop. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+     <!-- WIDGET DE ACESSIBILIDADE -->
+    <div class="acessibilidade-container">
+        <!-- AQUI ESTÁ A MUDANÇA: ÍCONE DE ACESSIBILIDADE -->
+        <button id="btn-voz" class="btn-acessibilidade" title="Acessibilidade: Ler site">
+            <i class="fa-solid fa-universal-access"></i>
+        </button>
+        
+        <button id="btn-parar-voz" class="btn-acessibilidade hidden" title="Parar" style="background-color: #c0392b; border-color: #fff; color: #fff;">
+            <i class="fa-solid fa-stop"></i>
+        </button>
+    </div>
+
+
+    <!-- SCRIPTS (ORDEM IMPORTA) -->
+    <script src="/js/auth.js"></script>   <!-- Cuida do menu do topo -->
+    <script src="/js/painel.js"></script> <!-- Cuida das abas e dados do painel -->
+    <script src="/js/nav-dropdown.js"></script>
+     <script src="/js/acessibilidade.js"></script>
+
+</body>
+</html>

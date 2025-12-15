@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carregando Produto...</title>
+    <link rel="shortcut icon" href="/img/logo.png" type="image/x-icon">
+    <link rel="stylesheet" href="/css/styles.css"> 
+    <link rel="stylesheet" href="/css/acessibilidade.css">
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <!-- SWEETALERT2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <style>
+        /* Estilo para botão esgotado */
+        .btn-esgotado {
+            background-color: #ccc !important;
+            cursor: not-allowed !important;
+            color: #666 !important;
+        }
+        /* Aviso de estoque baixo */
+        .aviso-estoque {
+            color: #e74c3c;
+            font-size: 14px;
+            margin-top: 5px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+   <nav>
+        <input type="checkbox" id="menu-toggle" class="menu-toggle">
+        <label for="menu-toggle" class="menu-icon">&#9776;</label>
+        <ul>
+        <li><a href="/Pop Divas Shop.html"><img src="/img/logo.png" alt="Logo" width="15%"></a></li>
+            <li><a href="/Pop Divas Shop.html">Home</a></li>
+            <li class="dropdown">
+                <a href="#artistas" class="dropbtn">Artistas</a>
+                <ul class="dropdown-content" id="artists-dropdown">
+                    <li><a href="#">Carregando...</a></li>
+                </ul>
+            </li>
+            <li><a href="/sobre.html">Sobre Nós</a></li>
+        <li>
+    <a href="/carrinho.html" title="Meu Carrinho">
+        <i class="fa-solid fa-cart-shopping" style="font-size: 20px;"></i>
+    </a>
+</li>
+            <li><a href="/login.html"><button class="btn-login">Login</button></a></li>
+        </ul>
+    </nav>
+
+<main>
+    <section class="produto">
+          <div class="imagens-produto">
+             <img src="" alt="Capa do Produto" class="imagem-principal" id="imagem-principal">
+          </div>
+          <div class="detalhes-produto">
+             <h2 id="produto-titulo">Carregando...</h2>
+              <p class="descricao" id="produto-descricao"></p>
+               <p class="preco" id="produto-preco"></p>
+               
+               <!-- Aviso de estoque -->
+               <p id="msg-estoque" class="aviso-estoque"></p>
+
+                <form class="opcoes-compra" id="form-compra">
+                     <label for="quantidade">Quantidade:</label>
+                     <select id="quantidade">
+                        <!-- Será preenchido via JS -->
+                     </select>
+                     <button type="submit" id="btn-comprar">Comprar</button>
+                </form>
+          </div>
+     </section>
+</main>
+
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+    const productId = window.location.pathname.split('/').pop();
+    const tituloEl = document.getElementById('produto-titulo');
+    const descricaoEl = document.getElementById('produto-descricao');
+    const precoEl = document.getElementById('produto-preco');
+    const imagemEl = document.getElementById('imagem-principal');
+    const msgEstoqueEl = document.getElementById('msg-estoque');
+    const selectQtd = document.getElementById('quantidade');
+    const btnComprar = document.getElementById('btn-comprar');
+    const formCompra = document.getElementById('form-compra');
+    
+    let produtoAtual; 
+
+    try {
+        const response = await fetch(`/api/produtos/${productId}`);
+        if (!response.ok) { throw new Error('Produto não encontrado!'); }
+        produtoAtual = await response.json(); 
+
+        // Preenche a página
+        document.title = `${produtoAtual.nome} - Pop Divas Shop`;
+        tituloEl.textContent = `${produtoAtual.nome} (${produtoAtual.versoes})`;
+        descricaoEl.textContent = produtoAtual.descricao;
+        const precoFormatado = `R$ ${parseFloat(produtoAtual.preco).toFixed(2).replace('.', ',')}`;
+        precoEl.textContent = precoFormatado;
+        
+        if (produtoAtual.imagem_nomearquivo) {
+            imagemEl.src = `/img/${produtoAtual.imagem_nomearquivo}`;
+            imagemEl.alt = `Capa do ${produtoAtual.nome}`;
+        }
+
+        // --- LÓGICA DE ESTOQUE VISUAL ---
+        const estoque = parseInt(produtoAtual.estoque);
+
+        if (estoque <= 0) {
+            // ESGOTADO
+            btnComprar.innerText = "PRODUTO ESGOTADO";
+            btnComprar.disabled = true;
+            btnComprar.classList.add('btn-esgotado');
+            selectQtd.disabled = true;
+            selectQtd.innerHTML = '<option>0</option>';
+            msgEstoqueEl.innerText = "Infelizmente este item acabou.";
+        } else {
+            // DISPONÍVEL
+            // Limita o select ao máximo de 5 ou ao estoque disponível (o que for menor)
+            const maxCompra = Math.min(estoque, 5); 
+            selectQtd.innerHTML = '';
+            
+            for (let i = 1; i <= maxCompra; i++) {
+                const option = document.createElement('option');
+                option.value = i;
+                option.text = i;
+                selectQtd.appendChild(option);
+            }
+
+            if (estoque <= 5) {
+                msgEstoqueEl.innerText = `Corra! Apenas ${estoque} unidades em estoque.`;
+            }
+        }
+
+    } catch (error) { console.error(error); }
+
+    // --- LÓGICA DO BOTÃO COMPRAR ---
+    formCompra.addEventListener('submit', (event) => {
+        event.preventDefault(); 
+
+        if (!produtoAtual) return;
+
+        // Verifica novamente se tem estoque (segurança extra)
+        if (produtoAtual.estoque <= 0) {
+            Swal.fire('Esgotado', 'Este produto não está mais disponível.', 'error');
+            return;
+        }
+
+        const qtdSelecionada = parseInt(selectQtd.value, 10);
+        
+        // Verifica Carrinho Atual
+        let carrinho = JSON.parse(localStorage.getItem('carrinho')) || [];
+        const itemExistente = carrinho.find(item => item.id === produtoAtual.id.toString());
+        
+        // Quantidade que já está no carrinho
+        const qtdNoCarrinho = itemExistente ? itemExistente.quantidade : 0;
+
+        // VALIDAÇÃO FINAL: Qtd Selecionada + Qtd no Carrinho não pode passar do Estoque
+        if ((qtdSelecionada + qtdNoCarrinho) > produtoAtual.estoque) {
+            Swal.fire({
+                icon: 'warning',
+                title: 'Estoque Insuficiente',
+                text: `Você já tem ${qtdNoCarrinho} no carrinho e temos apenas ${produtoAtual.estoque} unidades no total.`,
+                confirmButtonColor: '#F1C27D'
+            });
+            return; // Para aqui, não adiciona
+        }
+
+        // Se passou, adiciona
+        if (itemExistente) {
+            itemExistente.quantidade += qtdSelecionada;
+        } else {
+            carrinho.push({
+                id: produtoAtual.id.toString(),
+                titulo: `${produtoAtual.nome} (${produtoAtual.versoes})`,
+                preco: `R$ ${parseFloat(produtoAtual.preco).toFixed(2).replace('.', ',')}`,
+                imagem: `/img/${produtoAtual.imagem_nomearquivo}`,
+                quantidade: qtdSelecionada
+            });
+        }
+
+        localStorage.setItem('carrinho', JSON.stringify(carrinho));
+
+        Swal.fire({
+            icon: 'success',
+            title: 'Adicionado!',
+            text: `${qtdSelecionada}x "${produtoAtual.nome}" adicionado ao carrinho!`,
+            confirmButtonColor: '#F1C27D',
+            confirmButtonText: 'Ir para o Carrinho',
+            showCancelButton: true,
+            cancelButtonText: 'Continuar Comprando'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                window.location.href = '/carrinho.html';
+            }
+        });
+    });
+});
+</script>
+
+  <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>Contato</h4>
+                <p>Email: popdivasshop@gmail.com</p>
+                <p>Telefone: (19)34487-4576</p>
+            </div>
+
+            <div class="footer-section">
+                <h4>Endereço</h4>
+                <p>Loja 1</p>
+                <p>Endereço: Rua Bela Cintra, 222 - Avenida Paulista<br>São Paulo-SP</p>
+                <br>
+                <p>Loja 2</p>
+                <p>Endereço: Rua Maria Monteiro, 424 - Cambuí<br>Campinas-SP</p>
+            </div>
+
+            <div class="footer-section">
+                <h4>Siga-nos</h4>
+               <div class="social-links">
+    <!-- Facebook -->
+    <a href="https://www.facebook.com/profile.php?id=61569822038525" target="_blank" title="Facebook">
+        <i class="fa-brands fa-facebook"></i>
+    </a>
+    <!-- Instagram -->
+    <a href="https://www.instagram.com/popdivasshop/" target="_blank" title="Instagram">
+        <i class="fa-brands fa-instagram"></i>
+    </a>
+    <!-- Twitter/X -->
+    <a href="https://x.com/PopDivasShop" target="_blank" title="Twitter/X">
+        <i class="fa-brands fa-x-twitter"></i>
+    </a>
+</div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy;2025 Pop Divas Shop. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+       <!-- WIDGET DE ACESSIBILIDADE -->
+    <div class="acessibilidade-container">
+        <!-- AQUI ESTÁ A MUDANÇA: ÍCONE DE ACESSIBILIDADE -->
+        <button id="btn-voz" class="btn-acessibilidade" title="Acessibilidade: Ler site">
+            <i class="fa-solid fa-universal-access"></i>
+        </button>
+        
+        <button id="btn-parar-voz" class="btn-acessibilidade hidden" title="Parar" style="background-color: #c0392b; border-color: #fff; color: #fff;">
+            <i class="fa-solid fa-stop"></i>
+        </button>
+    </div>
+
+    <script src="/js/auth.js"></script>
+    <script src="/js/nav-dropdown.js"></script>
+     <script src="/js/acessibilidade.js"></script>
+</body>
+</html>

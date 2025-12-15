@@ -1,0 +1,329 @@
+/* ==========================================================================
+   ESTILOS ESPECÍFICOS DA PÁGINA MEU PERFIL
+   ========================================================================== */
+
+/* Layout Flexbox para Footer Fixo no final */
+body {
+    background-color: #F1C27D;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+}
+
+main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Container do Formulário */
+.edit-container {
+    width: 100%;
+    max-width: 500px;
+    background-color: #fff;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    text-align: center;
+    font-family: Arial, sans-serif;
+    position: relative;
+    z-index: 10; 
+}
+
+/* Título */
+.edit-container h2 {
+    font-family: 'Playfair Display', serif;
+    color: #000;
+    margin-bottom: 25px;
+    border-bottom: 3px solid #F1C27D;
+    padding-bottom: 10px;
+    display: inline-block;
+    width: 100%;
+}
+
+/* Foto de Perfil */
+.preview-foto {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid #F1C27D;
+    margin-bottom: 20px;
+    transition: transform 0.3s ease;
+    background-color: #eee;
+}
+
+.preview-foto:hover {
+    transform: scale(1.05);
+}
+
+.edit-container p {
+    font-size: 16px;
+    color: #555;
+    margin: 5px 0;
+}
+
+/* --- NOVO: ESTILO DO BOTÃO DE TROCAR FOTO --- */
+.btn-trocar-foto {
+    display: inline-block;
+    background-color: #000000; /* Fundo Preto */
+    color: #fff;            /* Texto Dourado */
+    padding: 10px 25px;
+    border-radius: 30px;       /* Redondo */
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    margin-top: 10px;
+}
+
+.btn-trocar-foto:hover {
+    background-color: #F1C27D;
+    color: #333;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 10px rgba(0,0,0,0.3);
+}
+
+.btn-trocar-foto:active {
+    transform: translateY(0);
+}
+
+/* Campos do Formulário */
+.form-group {
+    margin-top: 20px;
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #333;
+    font-size: 14px;
+    text-transform: uppercase;
+}
+
+/* Inputs de Texto */
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="tel"],
+.form-group input[type="date"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+    box-sizing: border-box;
+    transition: border 0.3s;
+}
+
+.form-group input:focus {
+    border-color: #F1C27D;
+    outline: none;
+    box-shadow: 0 0 5px rgba(241, 194, 125, 0.5);
+}
+
+/* Campo somente leitura (CPF) */
+.form-group input[readonly] {
+    background-color: #eee;
+    color: #777;
+    cursor: not-allowed;
+}
+
+/* Botão Salvar Alterações (Verde) */
+.btn-salvar {
+    background-color: #2ecc71;
+    color: white;
+    border: none;
+    padding: 15px 20px;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    width: 100%;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 10px;
+    transition: background-color 0.3s, transform 0.2s;
+    box-shadow: 0 4px 6px rgba(46, 204, 113, 0.2);
+}
+
+.btn-salvar:hover {
+    background-color: #27ae60;
+    transform: translateY(-2px);
+}
+
+/* Link Voltar */
+.btn-voltar {
+    display: inline-block;
+    margin-top: 20px;
+    color: #7f8c8d;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s;
+}
+
+.btn-voltar:hover {
+    color: #000;
+    text-decoration: underline;
+}
+
+/* Responsividade Mobile */
+@media (max-width: 600px) {
+    .edit-container { padding: 25px; }
+    .preview-foto { width: 120px; height: 120px; }
+}
+
+/* FOOTER */
+footer {
+    background-color: #000000;
+    color: #fff;
+    padding: 40px 20px;
+    /* Fonte do texto geral (mais limpa e moderna) */
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    position: relative;
+    z-index: 1;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap; /* Permite quebrar linha se necessário */
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.footer-section {
+    flex-basis: 23%;
+    margin-bottom: 20px;
+}
+
+/* TÍTULOS DO RODAPÉ (Contato, Endereço...) */
+.footer-section h4 {
+    margin-bottom: 15px;
+    font-size: 20px; /* Aumentei um pouco */
+    color: #F1C27D;
+    
+    /* Fonte Chique igual ao resto do site */
+    font-family: "Playfair Display", serif; 
+    letter-spacing: 1px; /* Espaçamento leve nas letras */
+}
+
+/* TEXTOS E LISTAS */
+.footer-section p, 
+.footer-section ul {
+    margin: 0;
+    padding: 0;
+    line-height: 1.8; /* Aumentei para melhorar a leitura */
+    font-size: 14px;
+    text-align: justify;
+}
+
+.footer-section ul {
+    list-style: none;
+}
+
+.footer-section ul li {
+    margin-bottom: 10px;
+}
+
+/* LINKS (Comportamento ao passar o mouse) */
+.footer-section ul li a {
+    color: #F1C27D;
+    text-decoration: none;
+    transition: color 0.3s, padding-left 0.3s;
+}
+
+.footer-section ul li a:hover {
+    color: #fff; /* Fica branco ao passar o mouse */
+    padding-left: 5px; /* Efeito de deslizar para a direita */
+}
+
+.social-links a {
+    display: inline-block;
+    margin-right: 10px;
+    color: #fff;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.social-links a:hover {
+    color: #F1C27D;
+}
+
+/* RODAPÉ FINAL */
+.footer-bottom {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #222;
+    font-size: 13px;
+    color: #fff;
+    
+    /* --- AS LINHAS MÁGICAS PARA CONSERTAR O LAYOUT --- */
+    width: 100%;       /* Força ocupar a largura total */
+    display: block;    /* Garante que seja um bloco separado */
+    clear: both;       /* Limpa qualquer flutuação anterior */
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .footer-section {
+        flex-basis: 100%;
+        text-align: center;
+        margin-bottom: 30px;
+    }
+    
+    .footer-section p {
+        text-align: center; /* Centraliza texto no mobile */
+    }
+}
+
+/* --- ÍCONES DAS REDES SOCIAIS --- */
+.social-links {
+    display: flex;       /* Deixa os ícones um ao lado do outro */
+    gap: 15px;           /* Espaço entre eles */
+    align-items: center; /* Centraliza verticalmente */
+    /* Se tiver 'flex-direction: column' antes, remova ou mude para 'row' */
+}
+
+.social-links a {
+    color: #fff;         /* Cor branca padrão */
+    text-decoration: none;
+    font-size: 24px;     /* Tamanho do ícone */
+    transition: all 0.3s ease; /* Suavidade na animação */
+    display: inline-flex;
+    margin: 0;           /* Remove margens antigas se houver */
+}
+
+/* Efeito ao passar o mouse (Dourado + Subidinha) */
+.social-links a:hover {
+    color: #F1C27D; 
+    transform: translateY(-3px); 
+}
+
+/* Ajuste para Mobile (Centralizar os ícones) */
+@media (max-width: 768px) {
+    .social-links {
+        justify-content: center;
+    }
+}
+
+/* --- EFEITO NO ÍCONE DO CARRINHO --- */
+/* Afeta qualquer ícone (i) dentro dos links do menu */
+nav ul li a:hover i { 
+    color: #F1C27D; 
+    transform: scale(1.2); /* Aumenta o ícone em 20% */
+    transition: transform 0.2s;
+}

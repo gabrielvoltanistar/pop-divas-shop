@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pop Divas Shop</title>
+    <link rel="shortcut icon" href="/img/logo.png" type="image/x-icon">
+    <link rel="stylesheet" href="/css/Pop Divas Shop.css">
+   <link rel="stylesheet" href="/css/acessibilidade.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+<!-- ___________________________________________________________________________________________ -->
+
+    <!-- DROPDOWN (MENU DE NAVEGAÇÃO) -->
+    <nav>
+        <input type="checkbox" id="menu-toggle" class="menu-toggle">
+        <label for="menu-toggle" class="menu-icon">&#9776;</label>
+        <ul>
+            <li><a href="/Pop Divas Shop.html"><img src="/img/logo.png" alt="Logo" width="15%"></a></li>
+            <li><a href="/Pop Divas Shop.html">Home</a></li>
+            
+            <!-- MENU DINÂMICO DE ARTISTAS -->
+            <li class="dropdown">
+                <a href="#artistas" class="dropbtn">Artistas</a>
+                <!-- O conteúdo será preenchido pelo nav-dropdown.js -->
+                <ul class="dropdown-content" id="nav-artists-dropdown">
+                    <!-- Fallback caso o JS falhe -->
+                    <li><a href="/artista/1">Ariana Grande</a></li>
+                    <li><a href="/artista/2">Katy Perry</a></li>
+                    <li><a href="/artista/3">Lady Gaga</a></li>
+                </ul>
+            </li>
+            
+            <li><a href="/sobre.html">Sobre Nós</a></li>
+        <!-- Link do Carrinho com Ícone -->
+<li>
+    <a href="/carrinho.html" title="Meu Carrinho">
+        <i class="fa-solid fa-cart-shopping" style="font-size: 20px;"></i>
+    </a>
+</li>
+            
+            <!-- O auth.js vai substituir este botão pela foto -->
+            <li><a href="/login.html"><button class="btn-login">Login</button></a></li>
+        </ul>
+    </nav>
+
+<!-- ___________________________________________________________________________________________ -->
+
+    <!-- SLIDES -->
+    <div class="container"></div>
+    <div class="slider"> <!-- Container principal do slider -->
+        <div class="slides"> <!-- Container que agrupa todos os slides -->
+            <div class="slide 1"> <!-- Slide 1 -->
+                <img src="/img/Banner 4.gif" alt="Banner 4">
+            </div>
+            <div class="slide 2"> <!-- Slide 2 -->
+                <img src="/img/Banner 1.gif" alt="Banner 1">
+            </div>
+            <div class="slide 3"> <!-- Slide 3 -->
+                <img src="/img/Banner 2.gif" alt="Banner 2">
+            </div>
+            <div class="slide 4"> <!-- Slide 4 -->
+                <img src="/img/Banner 3.gif" alt="Banner 3">
+            </div>
+        </div>
+    </div>
+    <br>
+
+<!-- ___________________________________________________________________________________________ -->
+
+
+<!-- ___________________________________________________________________________________________ -->
+    
+    <!-- Sessão de Cards (Destaques) -->
+    <section class="cards-section">
+        <h1 class="section-title">Nossas Divas Pop 👑</h1>
+        <div class="container">
+            
+            <a href="/artista/1" class="card-link">
+                <div class="card">
+                    <img src="/img/Ariana grande positions.jpg" alt="Ariana Grande" class="card-img">
+                    <div class="card-content">
+                        <h3>Ariana Grande</h3>
+                        <p>Encontre Cds e Vinis da Vocalista da Geração. 🎤</p>
+                        <span class="card-cta">Ver  &gt;</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="/artista/2" class="card-link">
+                <div class="card">
+                    <img src="/img/katy perry smile.jpg" alt="Katy Perry" class="card-img">
+                    <div class="card-content">
+                        <h3>Katy Perry</h3>
+                        <p>Encontre Cds e Vinis da nossa Rainha do Pop Rock. 🍭</p>
+                        <span class="card-cta">Ver  &gt;</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="/artista/3" class="card-link">
+                <div class="card">
+                    <img src="/img/LadygagaMayhem.png" alt="Lady Gaga" class="card-img">
+                    <div class="card-content">
+                        <h3>Lady Gaga</h3>
+                        <p>Descubra Cds e Vinis da Mother Monster. 💖</p>
+                        <span class="card-cta">Ver  &gt;</span>
+                    </div>
+                </div>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>Contato</h4>
+                <p>Email: popdivasshop@gmail.com</p>
+                <p>Telefone: (19)34487-4576</p>
+            </div>
+
+            <div class="footer-section">
+                <h4>Endereço</h4>
+                <p>Loja 1</p>
+                <p>Endereço: Rua Bela Cintra, 222 - Avenida Paulista<br>São Paulo-SP</p>
+                <br>
+                <p>Loja 2</p>
+                <p>Endereço: Rua Maria Monteiro, 424 - Cambuí<br>Campinas-SP</p>
+            </div>
+
+            <div class="footer-section">
+                <h4>Siga-nos</h4>
+               <div class="social-links">
+    <!-- Facebook -->
+    <a href="https://www.facebook.com/profile.php?id=61569822038525" target="_blank" title="Facebook">
+        <i class="fa-brands fa-facebook"></i>
+    </a>
+    <!-- Instagram -->
+    <a href="https://www.instagram.com/popdivasshop/" target="_blank" title="Instagram">
+        <i class="fa-brands fa-instagram"></i>
+    </a>
+    <!-- Twitter/X -->
+    <a href="https://x.com/PopDivasShop" target="_blank" title="Twitter/X">
+        <i class="fa-brands fa-x-twitter"></i>
+    </a>
+</div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy;2025 Pop Divas Shop. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+<!-- ___________________________________________________________________________________________ -->
+    
+<!-- ======================================================= -->
+   <!-- WIDGET DE ACESSIBILIDADE -->
+    <div class="acessibilidade-container">
+        <!-- AQUI ESTÁ A MUDANÇA: ÍCONE DE ACESSIBILIDADE -->
+        <button id="btn-voz" class="btn-acessibilidade" title="Acessibilidade: Ler site">
+            <i class="fa-solid fa-universal-access"></i>
+        </button>
+        
+        <button id="btn-parar-voz" class="btn-acessibilidade hidden" title="Parar" style="background-color: #c0392b; border-color: #fff; color: #fff;">
+            <i class="fa-solid fa-stop"></i>
+        </button>
+    </div>
+    <!-- Scripts -->
+    <script src="/js/auth.js"></script>
+    <script src="/js/nav-dropdown.js"></script> 
+    
+    <!-- NOVO: Script de Acessibilidade Externo -->
+    <script src="/js/acessibilidade.js"></script>
+</body>
+</html>

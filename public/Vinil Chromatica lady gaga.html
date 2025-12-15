@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>vinil Born this way Lady Gaga</title>
+    <link rel="shortcut icon" href="img/logo.png" type="image/x-icon">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- ___________________________________________________________________________________________ -->
+
+    <!-- DROPDOWN (MENU DE NAVEGAÇÃO) -->
+    <nav>
+        <input type="checkbox" id="menu-toggle" class="menu-toggle">
+        <label for="menu-toggle" class="menu-icon">&#9776;</label>
+        <ul>
+            <li><a href="Pop Divas Shop.html"><img src="img/logo.png" alt="Logo" width="15%"></a></li>
+            <li><a href="Pop Divas Shop.html">Home</a></li>
+            <li class="dropdown">
+                <a href="#artistas" class="dropbtn">Artistas</a>
+                    <ul class="dropdown-content">
+                        <li><a href="ArianaPag.html">Ariana Grande</a></li>
+                        <li><a href="katypag.html">Katy perry</a></li>
+                        <li><a href="ladygagapag.html">Lady Gaga</a></li>
+                    </ul>
+                </li>
+                <li><a href="sobre.html">Sobre Nós</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="carrinho.html">Carrinho</a></li>
+                <li><a href="login.html"><button class="btn-login">Login</button></a></li>
+            </ul>
+    </nav>
+
+<!-- ___________________________________________________________________________________________ -->
+    
+<main>
+    <section class="produto">
+          <div class="imagens-produto">
+             <img src="" alt="Capa do Vinil Chromatica" class="imagem-principal" id="imagem-principal">
+            <div class="miniaturas"></div> <!-- O JS irá preencher e depois esconder, se necessário -->
+          </div>
+
+          <div class="detalhes-produto">
+             <h2></h2>
+              <p class="descricao"></p>
+               <p class="preco"></p>
+               
+                <form class="opcoes-compra" id="form-compra">
+                    <!-- O JS irá esconder estes dois elementos -->
+                    <label for="versao-select">Versão:</label>
+                    <select id="versao-select"></select>
+                    
+                     <label for="quantidade">Quantidade:</label>
+                     <select id="quantidade">
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                        <option value="7">7</option>
+                        <option value="8">8</option>
+                        <option value="9">9</option>
+                     </select>
+                     
+                     <button type="submit">Comprar</button>
+                </form>
+          </div>
+     </section>
+     
+     <!-- ... (sua seção de comentários continua a mesma) ... -->
+      <section class="comentarios">
+        <h3>Comentários dos cliente</h3>
+         <div class="comentario">
+             <img src="img/Riquenitto.png" alt="postions foto" class="foto-usuario">
+             <p><strong>Riquenitto</strong> Entrega super rápida e otimo atendimento comprei o vinil do Chromatica e  do Born this Way, super Recomendo essa loja!</p>
+         </div>
+          <div class="comentario">
+             <img src="img/Niel chris.png" alt="foto de niel" class="foto-usuario">
+              <p><strong>Niel Chris:</strong> Amei os produtos todos vieram super bem embalados, comprei o vinil  do Born this Way e do Chromatica lindos demais e o material é de boa qualidade.</p>
+          </div>
+      </section>
+</main>
+
+<!-- 1. BLOCO DE DADOS DESTE PRODUTO ESPECÍFICO -->
+<script>
+    const pageProductData = [
+        {
+            id: "lgChromaticaVinil", // ID único para o produto
+            titulo: "Vinil Lady Gaga - Chromatica Deluxe Limited Hardcover Book",
+            descricao: "O sexto álbum de estúdio de Lady Gaga em uma edição deluxe limitada, formato de livro com capa dura. Inclui parcerias com Ariana Grande, Elton John e BLACKPINK.",
+            preco: "R$ 199,99",
+            imagem: "img/Lady gaga chromatica vinil.png"
+            // Sem 'additionalImages' pois só há uma foto.
+        }
+    ];
+</script>
+
+<!-- 2. CHAMADA PARA O SCRIPT DE LÓGICA UNIVERSAL -->
+<script src="product-logic.js"></script>
+<!-- ___________________________________________________________________________________________ -->
+
+   <!-- FOOTER -->
+   <footer>
+    <div class="footer-container">
+        <div class="footer-section">
+            <h4>Contato</h4>
+            <p>Email: popdivasshop@gmail.com</p>
+            <p>Telefone: (19)34487-4576</p>
+        </div>
+
+        <div class="footer-section">
+            <h4>Endereço</h4>
+            <p>Loja 1</p>
+            <p>Endereço: Rua Bela Cintra, 222 - Avenida Paulista<br>São Paulo-SP</p>
+            <br>
+            <p>Loja 2</p>
+            <p>Endereço: Rua Maria Monteiro, 424 - Cambuí<br>Campinas-SP</p>
+        </div>
+
+        <div class="footer-section">
+            <h4>Siga-nos</h4>
+            <div class="social-links">
+                <a href="https://www.facebook.com/profile.php?id=61569822038525">Facebook</a><br></br>
+                <a href="https://www.instagram.com/popdivasshop/">Instagram</a><br></br>
+                <a href="https://x.com/PopDivasShop">Twitter/X</a><br></br>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>&copy;2025 Pop Divas Shop. Todos os direitos reservados.</p>
+    </div>
+</footer>
+    
+    <!-- ___________________________________________________________________________________________ -->
+    
+</body>
+</html>

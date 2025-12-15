@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Produtos</title>
+    <link rel="stylesheet" href="/css/admin-style.css">
+    <link rel="stylesheet" href="/css/acessibilidade.css">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <!-- SWEETALERT2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>.user-dropdown { z-index: 99999 !important; }</style>
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="/Pop Divas Shop.html"><img src="/img/logo.png" alt="Logo"></a></li>
+            <li><a href="/Pop Divas Shop.html">Home</a></li>
+            <li class="dropdown"><a href="#artistas" class="dropbtn">Artistas</a><ul class="dropdown-content" id="artists-dropdown"><li>Carregando...</li></ul></li>
+            <li><a href="/sobre.html">Sobre Nós</a></li>
+            <a href="/carrinho.html" title="Meu Carrinho">
+        <i class="fa-solid fa-cart-shopping" style="font-size: 20px;"></i>
+    </a>
+</li>
+            <li><a href="/login.html"><button class="btn-login">Login</button></a></li>
+        </ul>
+    </nav>
+
+    <div class="admin-container">
+        <nav class="admin-nav">
+            <a href="/admin/dashboard">Dashboard</a>
+            <a href="/admin/produtos" class="active">Produtos</a>
+            <a href="/admin/pedidos">Pedidos</a>
+            <a href="/admin/clientes">Clientes</a>
+            <a href="/admin/artistas">Artistas</a>
+            <a href="/admin/relatorios">Relatórios</a>
+            <a href="/logout" class="sidebar-logout">Sair</a>
+        </nav>
+        <main class="admin-main">
+            <h2>Gerenciamento de Produtos</h2>
+            <a href="/admin/produtos/adicionar" class="btn btn-primary">Adicionar Novo Produto</a>
+            <table class="content-table">
+                <thead><tr><th>ID</th><th>Produto</th><th>Versão</th><th>Artista</th><th>Preço</th><th>Estoque</th><th>Ações</th></tr></thead>
+                <tbody id="tabela-produtos-corpo"><tr><td colspan="7">Carregando...</td></tr></tbody>
+            </table>
+        </main>
+    </div>
+
+   <!-- WIDGET DE ACESSIBILIDADE -->
+    <div class="acessibilidade-container">
+        <!-- AQUI ESTÁ A MUDANÇA: ÍCONE DE ACESSIBILIDADE -->
+        <button id="btn-voz" class="btn-acessibilidade" title="Acessibilidade: Ler site">
+            <i class="fa-solid fa-universal-access"></i>
+        </button>
+        
+        <button id="btn-parar-voz" class="btn-acessibilidade hidden" title="Parar" style="background-color: #c0392b; border-color: #fff; color: #fff;">
+            <i class="fa-solid fa-stop"></i>
+        </button>
+    </div>
+ 
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tbody = document.getElementById('tabela-produtos-corpo');
+
+            async function carregarProdutos() {
+                try {
+                    const response = await fetch('/api/produtos');
+                    const produtos = await response.json();
+                    tbody.innerHTML = '';
+                    if (produtos.length === 0) { tbody.innerHTML = '<tr><td colspan="7">Nenhum produto.</td></tr>'; return; }
+
+                    produtos.forEach(p => {
+                        const tr = document.createElement('tr');
+                        tr.innerHTML = `
+                            <td>${p.id}</td><td>${p.nome}</td><td>${p.versoes||''}</td><td>${p.nome_artista||'N/A'}</td><td>R$ ${p.preco}</td><td>${p.estoque}</td>
+                            <td>
+                                <a href="/admin/produtos/editar/${p.id}" class="btn btn-primary">Editar</a>
+                                <button class="btn btn-danger btn-remover" data-id="${p.id}">Remover</button>
+                            </td>
+                        `;
+                        tbody.appendChild(tr);
+                    });
+                } catch (error) { console.error(error); }
+            }
+
+            // --- REMOVER COM SWEETALERT ---
+            tbody.addEventListener('click', (event) => {
+                if (event.target.classList.contains('btn-remover')) {
+                    const id = event.target.dataset.id;
+                    Swal.fire({
+                        title: 'Tem certeza?',
+                        text: "Você não poderá desfazer essa ação!",
+                        icon: 'warning',
+                        showCancelButton: true,
+                        confirmButtonColor: '#d33',
+                        confirmButtonText: 'Sim, remover!'
+                    }).then(async (result) => {
+                        if (result.isConfirmed) {
+                            try {
+                                await fetch(`/api/produtos/${id}`, { method: 'DELETE' });
+                                Swal.fire('Removido!', 'Produto apagado.', 'success');
+                                carregarProdutos();
+                            } catch (e) { Swal.fire('Erro', 'Falha ao remover.', 'error'); }
+                        }
+                    });
+                }
+            });
+
+            carregarProdutos();
+        });
+    </script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/nav-dropdown.js"></script>
+    <script src="/js/acessibilidade.js"></script>
+</body>
+</html>

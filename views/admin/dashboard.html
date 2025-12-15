@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Dashboard</title>
+    <link rel="stylesheet" href="/css/admin-style.css">
+    <link rel="stylesheet" href="/css/acessibilidade.css">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <style>
+        .user-dropdown { z-index: 99999 !important; }
+        
+        /* Cores para os status na tabela */
+        .status-pendente { color: orange; font-weight: bold; }
+        .status-processando { color: #3498db; font-weight: bold; }
+        .status-enviado { color: blue; font-weight: bold; }
+        .status-entregue { color: green; font-weight: bold; }
+        .status-cancelado { color: red; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <!-- MENU DO TOPO -->
+    <nav>
+        <ul>
+            <li><a href="/Pop Divas Shop.html"><img src="/img/logo.png" alt="Logo"></a></li>
+            <li><a href="/Pop Divas Shop.html">Home</a></li>
+            <li class="dropdown">
+                <a href="#artistas" class="dropbtn">Artistas</a>
+                <ul class="dropdown-content" id="artists-dropdown">
+                    <li><a href="#">Carregando...</a></li>
+                </ul>
+            </li>
+            <li><a href="/sobre.html">Sobre Nós</a></li>
+           <a href="/carrinho.html" title="Meu Carrinho">
+        <i class="fa-solid fa-cart-shopping" style="font-size: 20px;"></i>
+    </a>
+</li>
+            <li><a href="/login.html"><button class="btn-login">Login</button></a></li>
+        </ul>
+    </nav>
+
+    <!-- ESTRUTURA DO ADMIN -->
+    <div class="admin-container">
+        
+        <!-- BARRA LATERAL -->
+        <nav class="admin-nav">
+            <a href="/admin/dashboard" class="active">Dashboard</a>
+            <a href="/admin/produtos">Produtos</a>
+            <a href="/admin/pedidos">Pedidos</a>
+            <a href="/admin/clientes">Clientes</a>
+            <a href="/admin/artistas">Artistas</a>
+            <a href="/admin/relatorios">Relatórios</a>
+            <a href="/logout" class="sidebar-logout">Sair</a>
+        </nav>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="admin-main">
+            <h2>Painel de Controle</h2>
+            <p>Visão geral da sua loja Pop Divas Shop.</p>
+
+            <div class="dashboard-grid">
+                <!-- Card 1: Faturamento -->
+                <div class="stat-card">
+                    <h3>Faturamento (Total)</h3>
+                    <span class="number" id="dash-faturamento">R$ 0,00</span>
+                </div>
+                
+                <!-- Card 2: Pendentes -->
+                <div class="stat-card" style="border-left-color: #3498db;">
+                    <h3>Pedidos Pendentes</h3>
+                    <span class="number" id="dash-pendentes">0</span>
+                </div>
+                
+                <!-- Card 3: Produtos -->
+                <div class="stat-card" style="border-left-color: #2ecc71;">
+                    <h3>Produtos Ativos</h3>
+                    <span class="number" id="dash-produtos">0</span>
+                </div>
+                
+                <!-- Card 4: Estoque Crítico (<= 5) -->
+                <div class="stat-card" style="border-left-color: #e74c3c;">
+                    <h3>Estoque Crítico (≤ 5)</h3>
+                    <span class="number" id="dash-critico" style="color: #e74c3c;">0</span>
+                </div>
+            </div>
+
+            <div style="margin-top: 30px;">
+                <h3>Últimos Pedidos</h3>
+                <table class="content-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Cliente</th>
+                            <th>Data</th>
+                            <th>Valor</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabela-ultimos-pedidos">
+                        <tr>
+                            <td colspan="5" style="text-align: center;">Carregando dados...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+       <!-- WIDGET DE ACESSIBILIDADE -->
+    <div class="acessibilidade-container">
+        <!-- AQUI ESTÁ A MUDANÇA: ÍCONE DE ACESSIBILIDADE -->
+        <button id="btn-voz" class="btn-acessibilidade" title="Acessibilidade: Ler site">
+            <i class="fa-solid fa-universal-access"></i>
+        </button>
+        
+        <button id="btn-parar-voz" class="btn-acessibilidade hidden" title="Parar" style="background-color: #c0392b; border-color: #fff; color: #fff;">
+            <i class="fa-solid fa-stop"></i>
+        </button>
+    </div>
+ 
+
+    <!-- SCRIPT PARA CARREGAR DADOS DO BANCO -->
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                // Chama a nova rota que criamos no server.js
+                const response = await fetch('/api/admin/dashboard/stats');
+                
+                if (!response.ok) throw new Error("Erro na API");
+                
+                const dados = await response.json();
+
+                // 1. Atualiza os Cards (KPIs)
+                const faturamentoFormatado = parseFloat(dados.faturamento).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+                
+                document.getElementById('dash-faturamento').innerText = faturamentoFormatado;
+                document.getElementById('dash-pendentes').innerText = dados.pendentes;
+                document.getElementById('dash-produtos').innerText = dados.produtos;
+                document.getElementById('dash-critico').innerText = dados.critico;
+
+                // 2. Atualiza a Tabela de Últimos Pedidos
+                const tbody = document.getElementById('tabela-ultimos-pedidos');
+                tbody.innerHTML = '';
+
+                if (dados.ultimos_pedidos.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="5" style="text-align: center;">Nenhum pedido recente.</td></tr>';
+                } else {
+                    dados.ultimos_pedidos.forEach(p => {
+                        const valorFormatado = parseFloat(p.valor_total).toFixed(2).replace('.', ',');
+                        const classeStatus = `status-${p.status.toLowerCase()}`;
+
+                        const tr = document.createElement('tr');
+                        tr.innerHTML = `
+                            <td>#${p.id}</td>
+                            <td>${p.nome}</td>
+                            <td>${p.data}</td>
+                            <td>R$ ${valorFormatado}</td>
+                            <td><span class="${classeStatus}">${p.status}</span></td>
+                        `;
+                        tbody.appendChild(tr);
+                    });
+                }
+
+            } catch (error) {
+                console.error("Erro:", error);
+                document.getElementById('tabela-ultimos-pedidos').innerHTML = 
+                    '<tr><td colspan="5" style="text-align: center; color: red;">Erro ao carregar dashboard.</td></tr>';
+            }
+        });
+    </script>
+
+    <script src="/js/auth.js"></script>
+    <script src="/js/nav-dropdown.js"></script>
+    <script src="/js/acessibilidade.js"></script>
+</body>
+</html>

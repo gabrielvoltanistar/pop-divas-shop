@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Relatórios</title>
+    <link rel="stylesheet" href="/css/admin-style.css">
+    <link rel="stylesheet" href="/css/acessibilidade.css">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <!-- Biblioteca de Gráficos (Chart.js) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        .user-dropdown { z-index: 99999 !important; }
+
+        /* Estilos dos Cards de KPI */
+        .kpi-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        .kpi-card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-left: 5px solid #F1C27D;
+            text-align: center;
+        }
+        .kpi-card h3 {
+            margin: 0;
+            font-size: 14px;
+            color: #666;
+            text-transform: uppercase;
+        }
+        .kpi-card .valor {
+            display: block;
+            font-size: 32px;
+            font-weight: bold;
+            color: #000;
+            margin-top: 10px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Estilo da área dos gráficos */
+        .charts-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        .chart-box {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            flex: 1;
+            min-width: 300px;
+        }
+        .chart-box h4 {
+            margin-top: 0;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. MENU DO TOPO -->
+    <nav>
+        <ul>
+            <li><a href="/Pop Divas Shop.html"><img src="/img/logo.png" alt="Logo"></a></li>
+            <li><a href="/Pop Divas Shop.html">Home</a></li>
+            <li class="dropdown">
+                <a href="#artistas" class="dropbtn">Artistas</a>
+                <ul class="dropdown-content" id="artists-dropdown">
+                    <li><a href="#">Carregando...</a></li>
+                </ul>
+            </li>
+            <li><a href="/sobre.html">Sobre Nós</a></li>
+             <a href="/carrinho.html" title="Meu Carrinho">
+        <i class="fa-solid fa-cart-shopping" style="font-size: 20px;"></i>
+    </a>
+</li>
+            <li><a href="/login.html"><button class="btn-login">Login</button></a></li>
+        </ul>
+    </nav>
+
+    <!-- 2. LAYOUT ADMIN -->
+    <div class="admin-container">
+        <nav class="admin-nav">
+            <a href="/admin/dashboard">Dashboard</a>
+            <a href="/admin/produtos">Produtos</a>
+            <a href="/admin/pedidos">Pedidos</a>
+            <a href="/admin/clientes">Clientes</a>
+            <a href="/admin/artistas">Artistas</a>
+            <a href="/admin/relatorios" class="active">Relatórios</a>
+            <a href="/logout" class="sidebar-logout">Sair</a>
+        </nav>
+
+        <main class="admin-main">
+            <h2>Relatórios de Vendas</h2>
+            <p>Análise de desempenho da Pop Divas Shop.</p>
+
+            <!-- CARDS DE KPI (Números Grandes) -->
+            <div class="kpi-container">
+                <div class="kpi-card">
+                    <h3>Faturamento Total</h3>
+                    <span class="valor" id="kpi-faturamento">R$ 0,00</span>
+                </div>
+                <div class="kpi-card" style="border-left-color: #3498db;">
+                    <h3>Total de Pedidos</h3>
+                    <span class="valor" id="kpi-pedidos">0</span>
+                </div>
+                <div class="kpi-card" style="border-left-color: #2ecc71;">
+                    <h3>Ticket Médio</h3>
+                    <span class="valor" id="kpi-ticket">R$ 0,00</span>
+                </div>
+            </div>
+
+            <!-- ÁREA DOS GRÁFICOS -->
+            <div class="charts-container">
+                
+                <!-- Gráfico 1: Vendas por Mês (Linha) -->
+                <div class="chart-box">
+                    <h4>Evolução do Faturamento (Últimos 6 meses)</h4>
+                    <canvas id="graficoLinha"></canvas>
+                </div>
+
+                <!-- Gráfico 2: Vendas por Artista (Pizza) -->
+                <div class="chart-box">
+                    <h4>Produtos Vendidos por Artista</h4>
+                    <canvas id="graficoPizza"></canvas>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+   <!-- WIDGET DE ACESSIBILIDADE -->
+    <div class="acessibilidade-container">
+        <!-- AQUI ESTÁ A MUDANÇA: ÍCONE DE ACESSIBILIDADE -->
+        <button id="btn-voz" class="btn-acessibilidade" title="Acessibilidade: Ler site">
+            <i class="fa-solid fa-universal-access"></i>
+        </button>
+        
+        <button id="btn-parar-voz" class="btn-acessibilidade hidden" title="Parar" style="background-color: #c0392b; border-color: #fff; color: #fff;">
+            <i class="fa-solid fa-stop"></i>
+        </button>
+    </div>
+ 
+
+    <!-- SCRIPT DE LÓGICA -->
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            
+            try {
+                // 1. Busca dados da API
+                const response = await fetch('/api/admin/relatorios/dados');
+                const dados = await response.json();
+
+                // 2. Preenche os Cards (KPIs)
+                const faturamento = parseFloat(dados.kpis.faturamento_total);
+                const ticket = parseFloat(dados.kpis.ticket_medio);
+
+                document.getElementById('kpi-faturamento').innerText = formatarMoeda(faturamento);
+                document.getElementById('kpi-pedidos').innerText = dados.kpis.total_pedidos;
+                document.getElementById('kpi-ticket').innerText = formatarMoeda(ticket);
+
+                // 3. Gera Gráfico de Pizza (Artistas)
+                gerarGraficoPizza(dados.artistas);
+
+                // 4. Gera Gráfico de Linha (Cronologia)
+                gerarGraficoLinha(dados.cronologia);
+
+            } catch (error) {
+                console.error("Erro ao carregar relatórios:", error);
+                alert("Erro ao carregar dados do relatório.");
+            }
+        });
+
+        // Função auxiliar para formatar R$
+        function formatarMoeda(valor) {
+            return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+
+        // --- Configuração do Gráfico de Pizza ---
+        function gerarGraficoPizza(dadosArtistas) {
+            const ctx = document.getElementById('graficoPizza').getContext('2d');
+            
+            const labels = dadosArtistas.map(d => d.nome);
+            const valores = dadosArtistas.map(d => d.qtd_vendida);
+
+            new Chart(ctx, {
+                type: 'doughnut', // Tipo Rosquinha
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        data: valores,
+                        backgroundColor: [
+                            '#F1C27D', // Dourado (Pop Divas)
+                            '#e74c3c', // Vermelho
+                            '#3498db', // Azul
+                            '#9b59b6', // Roxo
+                            '#2ecc71'  // Verde
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { position: 'bottom' }
+                    }
+                }
+            });
+        }
+
+        // --- Configuração do Gráfico de Linha ---
+        function gerarGraficoLinha(dadosMes) {
+            const ctx = document.getElementById('graficoLinha').getContext('2d');
+
+            const labels = dadosMes.map(d => d.mes);
+            const valores = dadosMes.map(d => d.total);
+
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Faturamento (R$)',
+                        data: valores,
+                        borderColor: '#F1C27D',
+                        backgroundColor: 'rgba(241, 194, 125, 0.2)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.3 // Deixa a linha curva
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: { beginAtZero: true }
+                    }
+                }
+            });
+        }
+    </script>
+
+    <script src="/js/auth.js"></script>
+    <script src="/js/nav-dropdown.js"></script>
+    <script src="/js/acessibilidade.js"></script>
+</body>
+</html>

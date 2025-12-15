@@ -1,0 +1,259 @@
+/* ==========================================================================
+   0. CONFIGURAÇÕES GERAIS E FONTES
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Playwrite+GB+S:ital,wght@0,100..400;1,100..400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Playwrite+GB+S:ital,wght@0,100..400;1,100..400&display=swap');
+
+/* Estilos gerais da página */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #F1C27D;
+    /* Alteração importante para o footer ficar no chão */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+}
+
+/* O main ou container empurra o footer */
+.container {
+    width: 100%;
+    max-width: 400px;
+    background: white;
+    padding: 30px;
+    margin: 40px auto; /* Margem para afastar do menu e footer */
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+}
+
+.container h2 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 25px;
+    font-family: 'Playfair Display', serif;
+}
+
+/* Estilos dos labels e inputs */
+form label {
+    display: block;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 5px;
+    margin-top: 15px;
+}
+
+form input[type="text"],
+form input[type="email"],
+form input[type="tel"],
+form input[type="date"],
+form input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 16px;
+    color: #333;
+    box-sizing: border-box; /* Garante que padding não aumente a largura */
+}
+
+form input:focus {
+    border-color: #F1C27D;
+    outline: none;
+}
+
+/* Estilo do botão de envio */
+form button[type="submit"] {
+    width: 100%;
+    padding: 12px;
+    background-color: #F1C27D;
+    border: none;
+    border-radius: 4px;
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin-top: 20px;
+    text-transform: uppercase;
+}
+
+form button[type="submit"]:hover {
+    background-color: #d4a256;
+}
+
+
+/* ==========================================================================
+   1. MENU DE NAVEGAÇÃO DO TOPO (Barra Preta)
+   ========================================================================== */
+nav { 
+    background-color: #000000;
+    padding: 0 30px;
+    display: block;
+    width: 100%;
+    height: 80px;
+    box-sizing: border-box;
+    position: relative;
+    z-index: 2000; 
+}
+
+nav ul {
+    list-style-type: none;
+    margin: 0 auto;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    height: 100%;
+    max-width: 1400px;
+    width: 100%;
+}
+
+nav ul li {
+    position: relative;
+    margin: 0 10px;
+}
+
+/* ALINHAMENTO */
+nav ul li:first-child { margin-right: auto; }
+nav ul li:last-child { margin-left: auto; }
+
+/* Links do menu */
+nav ul li a {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-weight: 500;
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    padding: 10px;
+    transition: color 0.3s;
+    display: block;
+}
+
+/* Efeito Hover nos links e ÍCONES */
+nav ul li a:hover, 
+nav ul li a:hover i { 
+    color: #F1C27D; 
+    transform: scale(1.1); 
+    transition: transform 0.2s;
+}
+
+nav ul li img {
+    width: 160px;
+    height: auto;
+    max-height: 70px;
+    object-fit: contain;
+    vertical-align: middle;
+}
+
+.btn-login {
+    cursor: pointer; border: none; padding: 8px 20px; background-color: #F1C27D; color: black; font-size: 16px; border-radius: 20px; font-weight: bold;
+}
+
+/* DROPDOWN */
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%; left: 0;
+    background-color: #000000;
+    box-shadow: 0px 8px 16px 0px #F1C27D;
+    z-index: 3000;
+    min-width: 180px;
+    border: 1px solid #F1C27D;
+    border-radius: 0 0 8px 8px; 
+    padding: 0;
+}
+.dropdown:hover .dropdown-content { display: block; }
+
+.dropdown-content li { margin: 0; display: block; width: 100%; background: #000; }
+.dropdown-content li a { padding: 12px 15px; border-bottom: 1px solid #333; text-align: left; color: #fff !important; }
+.dropdown-content li a:hover { color: #F1C27D !important; background: #222; }
+
+/* Menu Mobile */
+.menu-toggle, .menu-icon { display: none; }
+@media (max-width: 768px) {
+    nav ul { 
+        display: none; flex-direction: column; text-align: center; width: 100%; 
+        background-color: #000; position: absolute; top: 60px; left: 0; z-index: 99999;
+    }
+    nav ul li { margin: 10px 0; }
+    .menu-toggle:checked + .menu-icon + ul { display: flex; }
+    .menu-icon { display: block; font-size: 30px; color: white; cursor: pointer; padding: 10px; }
+}
+
+/* ==========================================================================
+   2. FOOTER (Igual ao Pop Divas Shop.css)
+   ========================================================================== */
+footer {
+    background-color: #000000;
+    color: #fff;
+    padding: 40px 20px;
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    position: relative;
+    z-index: 1;
+    margin-top: auto; /* Empurra para o final da tela */
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-section {
+    flex-basis: 23%;
+    margin-bottom: 20px;
+}
+
+.footer-section h4 {
+    margin-bottom: 15px;
+    font-size: 20px;
+    color: #F1C27D;
+    font-family: "Playfair Display", serif; 
+    letter-spacing: 1px;
+}
+
+.footer-section p, .footer-section ul {
+    margin: 0; padding: 0; line-height: 1.8; font-size: 14px;
+}
+
+/* --- ÍCONES SOCIAIS --- */
+.social-links {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.social-links a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 24px;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    margin: 0;
+}
+
+.social-links a:hover {
+    color: #F1C27D;
+    transform: translateY(-3px);
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #222;
+    font-size: 13px;
+    color: #fff;
+    width: 100%;
+    display: block;
+    clear: both;
+}
+
+/* Responsividade Footer */
+@media (max-width: 768px) {
+    .footer-container { flex-direction: column; align-items: center; }
+    .footer-section { flex-basis: 100%; text-align: center; margin-bottom: 30px; }
+    .social-links { justify-content: center; }
+}

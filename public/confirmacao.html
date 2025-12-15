@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmar Pedido</title>
+    <link rel="shortcut icon" href="img/logo.png" type="image/x-icon">
+    
+    <!-- 1. GLOBAL (Menu/Footer) -->
+    <link rel="stylesheet" href="css/Pop Divas Shop.css">
+    <!-- 2. ESPECÍFICO (Conteúdo desta página) -->
+    <link rel="stylesheet" href="css/confirmacao.css">
+    <link rel="stylesheet" href="/css/acessibilidade.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+    
+    <nav>
+        <input type="checkbox" id="menu-toggle" class="menu-toggle">
+        <label for="menu-toggle" class="menu-icon">&#9776;</label>
+        <ul>
+            <li><a href="/Pop Divas Shop.html"><img src="/img/logo.png" alt="Logo" width="15%"></a></li>
+            <li><a href="/Pop Divas Shop.html">Home</a></li>
+            <li class="dropdown">
+                <a href="#artistas" class="dropbtn">Artistas</a>
+                <ul class="dropdown-content" id="nav-artists-dropdown"><li>Carregando...</li></ul>
+            </li>
+            <li><a href="/sobre.html">Sobre Nós</a></li>
+            <li>
+    <a href="/carrinho.html" title="Meu Carrinho">
+        <i class="fa-solid fa-cart-shopping" style="font-size: 20px;"></i>
+    </a>
+</li>
+            <li><a href="/login.html"><button class="btn-login">Login</button></a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div class="confirmacao-container">
+            <h1>Revisão do Pedido 📝</h1>
+
+            <div class="bloco-resumo">
+                <h3>Dados de Entrega</h3>
+                <p><strong>Nome:</strong> <span id="conf-nome">...</span></p>
+                <p><strong>Email:</strong> <span id="conf-email">...</span></p>
+                <p><strong>CPF:</strong> <span id="conf-cpf">...</span></p>
+                <p><strong>Telefone:</strong> <span id="conf-telefone">...</span></p>
+                <p><strong>Endereço:</strong> <br> 
+                   <span id="conf-endereco" style="display: block; background: #f4f4f4; padding: 10px; margin-top: 5px; border-radius: 4px;">...</span>
+                </p>
+                <p style="margin-top: 10px;"><strong>CEP:</strong> <span id="conf-cep">...</span></p>
+            </div>
+
+            <div class="bloco-resumo">
+                <h3>Itens do Pedido</h3>
+                <ul id="lista-produtos" class="lista-produtos-resumo"></ul>
+            </div>
+
+            <div class="bloco-resumo" style="border-bottom: none;">
+                <h3>Pagamento</h3>
+                
+                <div class="info-linha">
+                    <span>Método Escolhido:</span>
+                    <!-- AQUI APARECERÁ: Cartão de Crédito (3x de R$...) -->
+                    <strong id="conf-pagamento">...</strong>
+                </div>
+                
+                <hr style="margin: 20px 0; border: 0; border-top: 1px dashed #ccc;">
+                
+                <div class="info-linha"><span>Subtotal:</span> <span id="conf-subtotal">R$ 0,00</span></div>
+                <div class="info-linha" style="color: #27ae60;"><span>Desconto:</span> <span id="conf-desconto">- R$ 0,00</span></div>
+                <div class="info-linha"><span>Frete:</span> <span id="conf-frete">R$ 0,00</span></div>
+                
+                <div class="destaque-total">
+                    Total: <span id="conf-total">R$ 0,00</span>
+                </div>
+            </div>
+
+            <button id="btn-finalizar-real" class="btn-confirmar">PAGAR AGORA (AbacatePay)</button>
+            <button onclick="window.location.href='/carrinho.html'" class="btn-confirmar btn-voltar">Voltar e Editar</button>
+
+        </div>
+    </main>
+
+       <!-- WIDGET DE ACESSIBILIDADE -->
+    <div class="acessibilidade-container">
+        <!-- AQUI ESTÁ A MUDANÇA: ÍCONE DE ACESSIBILIDADE -->
+        <button id="btn-voz" class="btn-acessibilidade" title="Acessibilidade: Ler site">
+            <i class="fa-solid fa-universal-access"></i>
+        </button>
+        
+        <button id="btn-parar-voz" class="btn-acessibilidade hidden" title="Parar" style="background-color: #c0392b; border-color: #fff; color: #fff;">
+            <i class="fa-solid fa-stop"></i>
+        </button>
+    </div>
+
+    <script src="/js/auth.js"></script>
+    <script src="/js/nav-dropdown.js"></script>
+    <script src="/js/confirmacao.js"></script>
+    <script src="/js/acessibilidade.js"></script>
+</body>
+</html>

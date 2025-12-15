@@ -1,0 +1,62 @@
+/* ==========================================================================
+   WIDGET DE ACESSIBILIDADE
+   ========================================================================== */
+
+/* Botão Flutuante */
+.acessibilidade-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 999999; /* Garante que fique acima de tudo */
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.btn-acessibilidade {
+    width: 50px;
+    height: 50px;
+    background-color: #000; /* Fundo Preto */
+    color: #F1C27D;        /* Ícone Dourado */
+    border: 2px solid #F1C27D;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    transition: all 0.3s ease;
+}
+
+.btn-acessibilidade:hover {
+    transform: scale(1.1);
+    background-color: #F1C27D;
+    color: #000;
+}
+
+/* Classe utilitária para esconder elementos */
+.hidden {
+    display: none !important;
+}
+
+/* ==========================================================================
+   DESTAQUE VISUAL (GRIFAR PALAVRA LIDA)
+   ========================================================================== */
+
+/* Define a cor da seleção (quando o texto é grifado pelo JS) */
+::selection {
+    background-color: #F1C27D; /* Fundo Dourado */
+    color: #000000;            /* Texto Preto */
+}
+
+/* Compatibilidade com Firefox */
+::-moz-selection {
+    background-color: #F1C27D;
+    color: #000000;
+}
+
+/* Estilo opcional para a área geral que está sendo lida */
+.lendo-agora {
+    transition: opacity 0.3s;
+}

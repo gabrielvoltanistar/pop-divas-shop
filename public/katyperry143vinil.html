@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vinil 143</title>
+    <link rel="shortcut icon" href="img/logo.png" type="image/x-icon">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- ___________________________________________________A________________________________________ -->
+
+    <!-- DROPDOWN (MENU DE NAVEGAÇÃO) -->
+    <nav>
+        <input type="checkbox" id="menu-toggle" class="menu-toggle">
+        <label for="menu-toggle" class="menu-icon">&#9776;</label>
+        <ul>
+            <li><a href="Pop Divas Shop.html"><img src="img/logo.png" alt="Logo" width="15%"></a></li>
+            <li><a href="Pop Divas Shop.html">Home</a></li>
+            <li class="dropdown">
+                <a href="#artistas" class="dropbtn">Artistas</a>
+                    <ul class="dropdown-content">
+                        <li><a href="ArianaPag.html">Ariana Grande</a></li>
+                        <li><a href="katypag.html">Katy perry</a></li>
+                        <li><a href="ladygagapag.html">Lady Gaga</a></li>
+                    </ul>
+                </li>
+                <li><a href="sobre.html">Sobre Nós</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="carrinho.html">Carrinho</a></li>
+                <li><a href="login.html"><button class="btn-login">Login</button></a></li>
+            </ul>
+    </nav>
+
+<!-- ___________________________________________________________________________________________ -->
+    
+   <main>
+    <section class="produto">
+          <div class="imagens-produto">
+             <img src="" alt="Capa do Vinil" class="imagem-principal" id="imagem-principal">
+            <!-- As miniaturas serão geradas e inseridas aqui pelo JavaScript -->
+            <div class="miniaturas"></div>
+           </div>
+
+          <div class="detalhes-produto">
+             <h2 id="produto-titulo"></h2>
+              <p class="descricao" id="produto-descricao"></p>
+               <p class="preco" id="produto-preco"></p>
+               
+                <form class="opcoes-compra" id="form-compra">
+                    <label for="versao-select">Versão:</label>
+                    <!-- As opções serão geradas e inseridas aqui pelo JavaScript -->
+                    <select id="versao-select"></select>
+
+                     <label for="quantidade">Quantidade:</label>
+                     <select id="quantidade">
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                     </select>
+                     
+                     <button type="submit">Comprar</button>
+                </form>
+          </div>
+     </section>
+     <!-- Seção de comentários dos clientes-->
+      <section class="comentarios">
+        <h3>Comentários dos cliente</h3> <!--Título da seção de comentários-->
+
+        <!-- Comentário 1-->
+         <div class="comentario">
+            <!-- Foto do usuário -->
+             <img src="img/Riquenitto.png" alt="postions foto" class="foto-usuario">
+             <!-- Nome e depoimento do usuário -->
+              <p><strong>Riquenitto</strong> Entrega super rápida e otimo atendimento comprei o box da katy perry e o vinil do 143, super Recomendo essa loja!</p>
+         </div>
+
+         <!-- Comentário 2 -->
+          <div class="comentario">
+            <!-- Foto do usuário -->
+             <img src="img/Niel chris.png" alt="foto de niel" class="foto-usuario">
+             <!-- Nome e depoimento do usuário -->
+              <p><strong>Niel Chris:</strong> Amei os produtos todos vieram super bem embalados, comprei o vinil deluxe do 143 e do art pop lindos demais e o material é de boa qualidade.</p>
+          </div>
+      </section>
+</main>
+<script>
+    const pageProductData = [
+        {
+            id: "kp143standard",
+            titulo: "Vinil Katy Perry - 143 (Silver/Standard)",
+            descricao: "143 É UMA FESTA E TODOS ESTÃO CONVIDADOS! Katy Perry lançou o seu tão aguardado sexto álbum de estúdio.",
+            preco: "R$ 159,99",
+            imagem: "img/katy perry 143 vinil.png"
+        },
+        {
+            id: "kp143deluxe",
+            titulo: "Vinil Katy Perry - 143 (Deluxe Edition)",
+            descricao: "A edição deluxe do álbum '143', com faixas bônus exclusivas e uma capa alternativa especial para colecionadores.",
+            preco: "R$ 219,99",
+            imagem: "img/katy perry vinil deluxe.png"
+        },
+        {
+            id: "kp143signed",
+            titulo: "Vinil Katy Perry - 143 (Signed Edition)",
+            descricao: "Uma versão exclusiva e limitada do vinil '143', autografada pessoalmente por Katy Perry. Item de colecionador.",
+            preco: "R$ 349,99",
+            imagem: "img/katyperry vinil 143 e autografo.png"
+        }
+    ];
+</script>
+
+<!-- 2. CHAMADA PARA O SCRIPT DE LÓGICA UNIVERSAL -->
+<script src="product-logic.js"></script>
+<!-- ___________________________________________________________________________________________ -->
+
+   <!-- FOOTER -->
+   <footer>
+    <div class="footer-container">
+        <div class="footer-section">
+            <h4>Contato</h4>
+            <p>Email: popdivasshop@gmail.com</p>
+            <p>Telefone: (19)34487-4576</p>
+        </div>
+
+        <div class="footer-section">
+            <h4>Endereço</h4>
+            <p>Loja 1</p>
+            <p>Endereço: Rua Bela Cintra, 222 - Avenida Paulista<br>São Paulo-SP</p>
+            <br>
+            <p>Loja 2</p>
+            <p>Endereço: Rua Maria Monteiro, 424 - Cambuí<br>Campinas-SP</p>
+        </div>
+
+        <div class="footer-section">
+            <h4>Siga-nos</h4>
+            <div class="social-links">
+                <a href="https://www.facebook.com/profile.php?id=61569822038525">Facebook</a><br></br>
+                <a href="https://www.instagram.com/popdivasshop/">Instagram</a><br></br>
+                <a href="https://x.com/PopDivasShop">Twitter/X</a><br></br>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>&copy;2025 Pop Divas Shop. Todos os direitos reservados.</p>
+    </div>
+</footer>
+    
+    <!-- ___________________________________________________________________________________________ -->
+    
+</body>
+</html>

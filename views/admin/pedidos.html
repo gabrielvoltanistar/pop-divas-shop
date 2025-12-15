@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Pedidos</title>
+    <link rel="stylesheet" href="/css/admin-style.css">
+    <link rel="stylesheet" href="/css/acessibilidade.css">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <!-- SWEETALERT2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        .status-select { padding: 5px; border-radius: 4px; font-weight: bold; border: 1px solid #ccc; }
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 999999; justify-content: center; align-items: center; }
+        .modal-content { background: white; padding: 25px; border-radius: 8px; width: 90%; max-width: 600px; position: relative; }
+        .close-modal { position: absolute; top: 10px; right: 15px; font-size: 24px; cursor: pointer; }
+        .item-modal { display: flex; align-items: center; gap: 15px; border-bottom: 1px solid #eee; padding: 10px 0; }
+        .item-modal img { width: 50px; height: 50px; object-fit: cover; border-radius: 4px; }
+        .user-dropdown { z-index: 99999 !important; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="/Pop Divas Shop.html"><img src="/img/logo.png" alt="Logo"></a></li>
+            <li><a href="/Pop Divas Shop.html">Home</a></li>
+            <li class="dropdown"><a href="#artistas" class="dropbtn">Artistas</a><ul class="dropdown-content" id="artists-dropdown"><li>Carregando...</li></ul></li>
+            <li><a href="/sobre.html">Sobre Nós</a></li>
+             <a href="/carrinho.html" title="Meu Carrinho">
+        <i class="fa-solid fa-cart-shopping" style="font-size: 20px;"></i>
+    </a>
+</li>
+            <li><a href="/login.html"><button class="btn-login">Login</button></a></li>
+        </ul>
+    </nav>
+
+    <div class="admin-container">
+        <nav class="admin-nav">
+            <a href="/admin/dashboard">Dashboard</a>
+            <a href="/admin/produtos">Produtos</a>
+            <a href="/admin/pedidos" class="active">Pedidos</a>
+            <a href="/admin/clientes">Clientes</a>
+            <a href="/admin/artistas">Artistas</a>
+            <a href="/admin/relatorios">Relatórios</a>
+            <a href="/logout" class="sidebar-logout">Sair</a>
+        </nav>
+
+        <main class="admin-main">
+            <h2>Gerenciamento de Pedidos</h2>
+            <div style="overflow-x: auto;">
+                <table class="content-table">
+                    <thead><tr><th>ID</th><th>Cliente</th><th>Data</th><th>Total</th><th>Pagamento</th><th>Status</th><th>Ações</th></tr></thead>
+                    <tbody id="tabela-pedidos"><tr><td colspan="7">Carregando...</td></tr></tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- MODAL -->
+    <div id="modal-detalhes" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-modal" onclick="fecharModal()">&times;</span>
+            <h3 style="color: #F1C27D;">Detalhes do Pedido #<span id="modal-id"></span></h3>
+            <p><strong>Endereço:</strong> <span id="modal-endereco"></span></p>
+            <h4>Produtos:</h4>
+            <div id="modal-lista-produtos" style="max-height: 300px; overflow-y: auto;"></div>
+        </div>
+    </div>
+
+   <!-- WIDGET DE ACESSIBILIDADE -->
+    <div class="acessibilidade-container">
+        <!-- AQUI ESTÁ A MUDANÇA: ÍCONE DE ACESSIBILIDADE -->
+        <button id="btn-voz" class="btn-acessibilidade" title="Acessibilidade: Ler site">
+            <i class="fa-solid fa-universal-access"></i>
+        </button>
+        
+        <button id="btn-parar-voz" class="btn-acessibilidade hidden" title="Parar" style="background-color: #c0392b; border-color: #fff; color: #fff;">
+            <i class="fa-solid fa-stop"></i>
+        </button>
+    </div>
+ 
+
+    <script>
+        document.addEventListener('DOMContentLoaded', carregarPedidos);
+
+        async function carregarPedidos() {
+            const tbody = document.getElementById('tabela-pedidos');
+            try {
+                const res = await fetch('/api/admin/pedidos');
+                const pedidos = await res.json();
+                tbody.innerHTML = '';
+                if(pedidos.length === 0) { tbody.innerHTML = '<tr><td colspan="7">Nenhum pedido.</td></tr>'; return; }
+
+                pedidos.forEach(p => {
+                    const tr = document.createElement('tr');
+                    const options = ['Pendente', 'Processando', 'Enviado', 'Entregue', 'Cancelado'].map(s => `<option value="${s}" ${p.status===s?'selected':''}>${s}</option>`).join('');
+                    tr.innerHTML = `
+                        <td>#${p.id}</td><td>${p.nome_cliente}</td><td>${p.data_formatada}</td><td>R$ ${p.valor_total}</td><td>${p.forma_pagamento||'-'}</td>
+                        <td><select class="status-select" onchange="atualizarStatus(${p.id}, this)">${options}</select></td>
+                        <td><button class="btn btn-primary" onclick="abrirModal(${p.id}, '${p.endereco_entrega}')">Ver Itens</button></td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            } catch (e) { console.error(e); }
+        }
+
+        // --- STATUS COM SWEETALERT ---
+        async function atualizarStatus(id, select) {
+            const status = select.value;
+            try {
+                await fetch(`/api/admin/pedidos/${id}/status`, {
+                    method: 'PUT', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({status})
+                });
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Atualizado!',
+                    text: `Pedido #${id} agora está: ${status}`,
+                    showConfirmButton: false,
+                    timer: 1500
+                });
+            } catch (e) { Swal.fire('Erro', 'Falha ao atualizar.', 'error'); }
+        }
+
+        async function abrirModal(id, endereco) {
+            document.getElementById('modal-id').innerText = id;
+            document.getElementById('modal-endereco').innerText = endereco;
+            document.getElementById('modal-detalhes').style.display = 'flex';
+            const lista = document.getElementById('modal-lista-produtos');
+            lista.innerHTML = 'Carregando...';
+            
+            const res = await fetch(`/api/admin/pedidos/${id}/itens`);
+            const itens = await res.json();
+            lista.innerHTML = '';
+            itens.forEach(i => {
+                lista.innerHTML += `<div class="item-modal"><img src="/img/${i.imagem_nomearquivo}"><div><b>${i.nome}</b><br>Qtd: ${i.quantidade}</div></div>`;
+            });
+        }
+        function fecharModal() { document.getElementById('modal-detalhes').style.display = 'none'; }
+    </script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/nav-dropdown.js"></script>
+    <script src="/js/acessibilidade.js"></script>
+</body>
+</html>

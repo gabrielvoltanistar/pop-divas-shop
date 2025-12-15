@@ -1,0 +1,4 @@
+# Exemplo de .gitignore
+node_modules/
+*.mp4
+public/videos/pit.mp4

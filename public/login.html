@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pop Divas Shop - Login</title>
+    <link rel="shortcut icon" href="img/logo.png" type="image/x-icon">
+    <link rel="stylesheet" href="css/login.css">
+    <link rel="stylesheet" href="/css/acessibilidade.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <!-- BIBLIOTECA SWEETALERT2 (Alertas Bonitos) -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <style>
+        body { min-height: 100vh; display: flex; flex-direction: column; }
+        .contrainer-login { flex: 1; }
+        nav { overflow: visible !important; }
+        .user-dropdown { z-index: 999999 !important; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <input type="checkbox" id="menu-toggle" class="menu-toggle">
+        <label for="menu-toggle" class="menu-icon">&#9776;</label>
+        <ul>
+            <li><a href="/Pop Divas Shop.html"><img src="/img/logo.png" alt="Logo" width="50"></a></li>
+            <li><a href="/Pop Divas Shop.html">Home</a></li>
+            <li class="dropdown">
+                <a href="#artistas" class="dropbtn">Artistas</a>
+                <ul class="dropdown-content" id="nav-artists-dropdown"><li>Carregando...</li></ul>
+            </li>
+            <li><a href="/sobre.html">Sobre Nós</a></li>
+            <!-- Link do Carrinho com Ícone -->
+<li>
+    <a href="/carrinho.html" title="Meu Carrinho">
+        <i class="fa-solid fa-cart-shopping" style="font-size: 20px;"></i>
+    </a>
+</li>
+            <li><a href="/login.html"><button class="btn-login">Login</button></a></li>
+        </ul>
+    </nav>
+
+    <div class="contrainer-login">
+        <center><a href="Pop Divas Shop.html"><img src="img/logo.png" alt="Logo" width="25%"></a></center>
+        <h2>Login</h2>
+        
+        <form id="form-login">
+            <label for="email">E-mail:</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="senha">Senha:</label>
+            <input type="password" id="senha" name="senha" required>
+
+            <button type="submit" id="btn-entrar">Entrar</button>
+            <p>Não tem uma conta? <a href="cadastro.html">Cadastre-se</a></p>
+        </form>
+    </div>
+
+       <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>Contato</h4>
+                <p>Email: popdivasshop@gmail.com</p>
+                <p>Telefone: (19)34487-4576</p>
+            </div>
+
+            <div class="footer-section">
+                <h4>Endereço</h4>
+                <p>Loja 1</p>
+                <p>Endereço: Rua Bela Cintra, 222 - Avenida Paulista<br>São Paulo-SP</p>
+                <br>
+                <p>Loja 2</p>
+                <p>Endereço: Rua Maria Monteiro, 424 - Cambuí<br>Campinas-SP</p>
+            </div>
+
+            <div class="footer-section">
+                <h4>Siga-nos</h4>
+               <div class="social-links">
+    <!-- Facebook -->
+    <a href="https://www.facebook.com/profile.php?id=61569822038525" target="_blank" title="Facebook">
+        <i class="fa-brands fa-facebook"></i>
+    </a>
+    <!-- Instagram -->
+    <a href="https://www.instagram.com/popdivasshop/" target="_blank" title="Instagram">
+        <i class="fa-brands fa-instagram"></i>
+    </a>
+    <!-- Twitter/X -->
+    <a href="https://x.com/PopDivasShop" target="_blank" title="Twitter/X">
+        <i class="fa-brands fa-x-twitter"></i>
+    </a>
+</div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy;2025 Pop Divas Shop. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+     <!-- WIDGET DE ACESSIBILIDADE -->
+    <div class="acessibilidade-container">
+        <!-- AQUI ESTÁ A MUDANÇA: ÍCONE DE ACESSIBILIDADE -->
+        <button id="btn-voz" class="btn-acessibilidade" title="Acessibilidade: Ler site">
+            <i class="fa-solid fa-universal-access"></i>
+        </button>
+        
+        <button id="btn-parar-voz" class="btn-acessibilidade hidden" title="Parar" style="background-color: #c0392b; border-color: #fff; color: #fff;">
+            <i class="fa-solid fa-stop"></i>
+        </button>
+    </div>
+
+
+    <script src="/js/auth.js"></script>
+    <script src="/js/nav-dropdown.js"></script>
+    <script src="/js/acessibilidade.js"></script>
+
+    <!-- SCRIPT DE LOGIN COM SWEETALERT -->
+    <script>
+        document.getElementById('form-login').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('btn-entrar');
+            btn.innerText = "Entrando..."; 
+            btn.disabled = true;
+
+            const email = document.getElementById('email').value;
+            const senha = document.getElementById('senha').value;
+
+            try {
+                const response = await fetch('/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, senha })
+                });
+                const result = await response.json();
+
+                if (response.ok) {
+                    // Sucesso: Redireciona
+                    window.location.href = result.redirect; 
+                } else {
+                    // Erro: Alerta Personalizado
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Acesso Negado',
+                        text: result.message, // Ex: "Email ou senha incorretos"
+                        confirmButtonColor: '#F1C27D', // Cor Dourada
+                        confirmButtonText: 'Tentar Novamente'
+                    });
+                    document.getElementById('senha').value = '';
+                }
+            } catch (error) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Erro de Conexão',
+                    text: 'Não foi possível conectar ao servidor.',
+                    confirmButtonColor: '#F1C27D'
+                });
+            } finally {
+                btn.innerText = "Entrar"; 
+                btn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>

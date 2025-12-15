@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carregando Artista...</title>
+    <link rel="shortcut icon" href="/img/logo.png" type="image/x-icon">
+    
+    <!-- CSS Específico desta página -->
+    <link rel="stylesheet" href="/css/styles-flexbox.css">
+    <link rel="stylesheet" href="/css/acessibilidade.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+</head>
+<body>
+
+    <!-- ================================================================== -->
+    <!-- MENU DE NAVEGAÇÃO -->
+    <!-- ================================================================== -->
+    <nav>
+        <input type="checkbox" id="menu-toggle" class="menu-toggle">
+        <label for="menu-toggle" class="menu-icon">&#9776;</label>
+        <ul>
+            <li><a href="/Pop Divas Shop.html"><img src="/img/logo.png" alt="Logo" width="15%"></a></li>
+            <li><a href="/Pop Divas Shop.html">Home</a></li>
+         <li class="dropdown">
+    <a href="#artistas" class="dropbtn">Artistas</a>
+    <!-- ADICIONE O ID="artists-dropdown" AQUI -->
+    <ul class="dropdown-content" id="artists-dropdown">
+        <li><a href="#">Carregando...</a></li>
+    </ul>
+</li>
+            <li><a href="/sobre.html">Sobre Nós</a></li>
+           <li>
+    <a href="/carrinho.html" title="Meu Carrinho">
+        <i class="fa-solid fa-cart-shopping" style="font-size: 20px;"></i>
+    </a>
+</li>
+            
+            <!-- O auth.js vai substituir este botão pela foto de perfil -->
+            <li><a href="/login.html"><button class="btn-login">Login</button></a></li>
+        </ul>
+    </nav>
+
+    <!-- ================================================================== -->
+    <!-- SLIDER DINÂMICO -->
+    <!-- ================================================================== -->
+    <div class="slider">
+        <div class="slides">
+            <!-- As imagens serão preenchidas pelo JS abaixo -->
+            <div class="slide"><img src="" alt="Banner da Artista"></div>
+            <div class="slide"><img src="" alt="Banner da Artista"></div>
+            <div class="slide"><img src="" alt="Banner da Artista"></div>
+            <div class="slide"><img src="" alt="Banner da Artista"></div>
+        </div>
+    </div>
+    <br>
+
+    <!-- ================================================================== -->
+    <!-- CONTEÚDO PRINCIPAL -->
+    <!-- ================================================================== -->
+    
+    <!-- Título da seção (Preenchido via JS) -->
+    <h1 class="section-title" id="artista-nome">Carregando produtos...</h1>
+    
+    <!-- Galeria de produtos (Preenchido via JS) -->
+    <div class="gallery-container" id="gallery-container">
+        <!-- O JavaScript irá inserir os produtos aqui -->
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- FOOTER -->
+    <!-- ================================================================== -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>Contato</h4>
+                <p>Email: popdivasshop@gmail.com</p>
+                <p>Telefone: (19)34487-4576</p>
+            </div>
+            <div class="footer-section">
+                <h4>Endereço</h4>
+                <p>Loja 1</p>
+                <p>Endereço: Rua Bela Cintra, 222 - Avenida Paulista<br>São Paulo-SP</p>
+                <br>
+                <p>Loja 2</p>
+                <p>Endereço: Rua Maria Monteiro, 424 - Cambuí<br>Campinas-SP</p>
+            </div>
+            <div class="footer-section">
+                <h4>Siga-nos</h4>
+              <div class="social-links">
+    <!-- Facebook -->
+    <a href="https://www.facebook.com/profile.php?id=61569822038525" target="_blank" title="Facebook">
+        <i class="fa-brands fa-facebook"></i>
+    </a>
+    <!-- Instagram -->
+    <a href="https://www.instagram.com/popdivasshop/" target="_blank" title="Instagram">
+        <i class="fa-brands fa-instagram"></i>
+    </a>
+    <!-- Twitter/X -->
+    <a href="https://x.com/PopDivasShop" target="_blank" title="Twitter/X">
+        <i class="fa-brands fa-x-twitter"></i>
+    </a>
+</div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy;2025 Pop Divas Shop. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- ======================================================= -->
+   <!-- WIDGET DE ACESSIBILIDADE -->
+    <div class="acessibilidade-container">
+        <!-- AQUI ESTÁ A MUDANÇA: ÍCONE DE ACESSIBILIDADE -->
+        <button id="btn-voz" class="btn-acessibilidade" title="Acessibilidade: Ler site">
+            <i class="fa-solid fa-universal-access"></i>
+        </button>
+        
+        <button id="btn-parar-voz" class="btn-acessibilidade hidden" title="Parar" style="background-color: #c0392b; border-color: #fff; color: #fff;">
+            <i class="fa-solid fa-stop"></i>
+        </button>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- SCRIPTS LÓGICOS -->
+    <!-- ================================================================== -->
+
+     <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            // 1. Pega o ID da artista da URL da página
+            const pathSegments = window.location.pathname.split('/').filter(segment => segment.length > 0);
+            const artistId = pathSegments[pathSegments.length - 1];
+
+            const galleryContainer = document.getElementById('gallery-container');
+            const artistNameEl = document.getElementById('artista-nome');
+            
+            // 2. CONFIGURAÇÃO VISUAL (Banners e Emojis)
+            // Aqui definimos os itens exclusivos das divas originais
+            const visualConfig = {
+                '1': { banner: 'Banner 1.gif', emoji: '🎤' }, // Ariana Grande
+                '2': { banner: 'Banner 2.gif', emoji: '🍭' }, // Katy Perry
+                '3': { banner: 'Banner 3.gif', emoji: '💖' }  // Lady Gaga
+            };
+            
+            // Define a configuração atual. 
+            // Se o ID não existir na lista acima (Novo Artista), usa o padrão (Banner 4 e Coroa)
+            const currentConfig = visualConfig[artistId] || { banner: 'Banner 4.gif', emoji: '👑' };
+
+            // Aplica o Banner correto no Slider
+            const slideImages = document.querySelectorAll('.slider .slide img');
+            slideImages.forEach(img => {
+                img.src = `/img/${currentConfig.banner}`;
+            });
+
+            // 3. BUSCA O NOME DA ARTISTA NA API (BANCO DE DADOS)
+            try {
+                const artistResp = await fetch(`/api/artistas/${artistId}`);
+                
+                if (artistResp.ok) {
+                    const artistData = await artistResp.json();
+                    
+                    // Junta o Nome vindo do Banco + O Emoji definido acima
+                    artistNameEl.textContent = `Produtos de ${artistData.nome} ${currentConfig.emoji}`;
+                    document.title = `${artistData.nome} - Pop Divas Shop`;
+                } else {
+                    artistNameEl.textContent = 'Artista Desconhecida';
+                }
+            } catch (error) {
+                console.error("Erro ao buscar nome da artista:", error);
+                artistNameEl.textContent = 'Produtos da Loja';
+            }
+
+            // 4. BUSCA OS PRODUTOS NO BANCO DE DADOS (API)
+            try {
+                const response = await fetch(`/api/artistas/${artistId}/produtos`);
+                
+                if (!response.ok) {
+                    throw new Error("Erro ao comunicar com a API");
+                }
+
+                const produtos = await response.json();
+
+                galleryContainer.innerHTML = ''; 
+
+                if (produtos.length === 0) {
+                    galleryContainer.innerHTML = '<p style="text-align: center; font-size: 1.2em; padding: 20px;">Nenhum produto encontrado para esta artista no momento.</p>';
+                    return;
+                }
+
+                // Cria os cards dos produtos
+                produtos.forEach(produto => {
+                    const galleryItem = document.createElement('div');
+                    galleryItem.className = 'gallery-item';
+                    
+                    galleryItem.innerHTML = `
+                        <a href="/produto/${produto.id}">
+                            <img src="/img/${produto.imagem_nomearquivo}" alt="${produto.nome} - ${produto.versoes}">
+                        </a>
+                    `;
+                    galleryContainer.appendChild(galleryItem);
+                });
+            } catch (error) {
+                console.error("Erro ao carregar produtos da artista:", error);
+                galleryContainer.innerHTML = '<p style="text-align: center; color: red;">Ocorreu um erro ao carregar os produtos.</p>';
+            }
+        });
+    </script>
+
+    <!-- Script de Autenticação (Menu do Usuário) -->
+    <script src="/js/auth.js"></script>
+    <script src="/js/nav-dropdown.js"></script>
+    <script src="/js/acessibilidade.js"></script>
+    
+</body>
+</html>

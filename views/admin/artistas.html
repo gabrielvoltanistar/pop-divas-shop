@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Artistas</title>
+    <link rel="stylesheet" href="/css/admin-style.css">
+    <link rel="stylesheet" href="/css/acessibilidade.css">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <!-- SWEETALERT2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+        .form-container { display: none; margin-bottom: 20px; background: white; padding: 20px; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: bold; }
+        .form-group input { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; }
+        .user-dropdown { z-index: 99999 !important; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="/Pop Divas Shop.html"><img src="/img/logo.png" alt="Logo"></a></li>
+            <li><a href="/Pop Divas Shop.html">Home</a></li>
+            <li class="dropdown">
+                <a href="#artistas" class="dropbtn">Artistas</a>
+                <ul class="dropdown-content" id="artists-dropdown"><li>Carregando...</li></ul>
+            </li>
+            <li><a href="/sobre.html">Sobre Nós</a></li>
+             <a href="/carrinho.html" title="Meu Carrinho">
+        <i class="fa-solid fa-cart-shopping" style="font-size: 20px;"></i>
+    </a>
+</li>
+            <li><a href="/login.html"><button class="btn-login">Login</button></a></li>
+        </ul>
+    </nav>
+
+    <div class="admin-container">
+        <nav class="admin-nav">
+            <a href="/admin/dashboard">Dashboard</a>
+            <a href="/admin/produtos">Produtos</a>
+            <a href="/admin/pedidos">Pedidos</a>
+            <a href="/admin/clientes">Clientes</a>
+            <a href="/admin/artistas" class="active">Artistas</a>
+            <a href="/admin/relatorios">Relatórios</a>
+           <a href="/logout" class="sidebar-logout">Sair</a>
+        </nav>
+        <main class="admin-main">
+            <h2>Gerenciamento de Artistas</h2>
+            <div style="margin-bottom: 20px;">
+                <button class="btn btn-primary" onclick="abrirFormulario()">+ Novo Artista</button>
+            </div>
+
+            <div id="form-container" class="form-container">
+                <h3 id="form-titulo" style="margin-top: 0;">Novo Artista</h3>
+                <form id="form-artista">
+                    <input type="hidden" id="artista-id">
+                    <div class="form-group">
+                        <label for="nome-artista">Nome do Artista</label>
+                        <input type="text" id="nome-artista" required>
+                    </div>
+                    <div style="text-align: right;">
+                        <button type="button" class="btn" style="background-color: #95a5a6;" onclick="fecharFormulario()">Cancelar</button>
+                        <button type="submit" class="btn btn-primary">Salvar</button>
+                    </div>
+                </form>
+            </div>
+
+            <table class="content-table">
+                <thead>
+                    <tr><th>ID</th><th>Nome</th><th style="text-align: right;">Ações</th></tr>
+                </thead>
+                <tbody id="lista-artistas"><tr><td colspan="3">Carregando...</td></tr></tbody>
+            </table>
+        </main>
+    </div>
+
+       <!-- WIDGET DE ACESSIBILIDADE -->
+    <div class="acessibilidade-container">
+        <!-- AQUI ESTÁ A MUDANÇA: ÍCONE DE ACESSIBILIDADE -->
+        <button id="btn-voz" class="btn-acessibilidade" title="Acessibilidade: Ler site">
+            <i class="fa-solid fa-universal-access"></i>
+        </button>
+        
+        <button id="btn-parar-voz" class="btn-acessibilidade hidden" title="Parar" style="background-color: #c0392b; border-color: #fff; color: #fff;">
+            <i class="fa-solid fa-stop"></i>
+        </button>
+    </div>
+ 
+
+    <script>
+        const API_URL = '/api/artistas';
+        const formContainer = document.getElementById('form-container');
+        const formArtista = document.getElementById('form-artista');
+        const inputId = document.getElementById('artista-id');
+        const inputNome = document.getElementById('nome-artista');
+        const tituloForm = document.getElementById('form-titulo');
+        const tbody = document.getElementById('lista-artistas');
+
+        document.addEventListener('DOMContentLoaded', carregarArtistas);
+
+        function abrirFormulario(id = null, nome = '') {
+            formContainer.style.display = 'block';
+            inputId.value = id || '';
+            inputNome.value = nome;
+            tituloForm.textContent = id ? 'Editar Artista' : 'Novo Artista';
+            inputNome.focus();
+        }
+
+        function fecharFormulario() {
+            formContainer.style.display = 'none';
+            formArtista.reset();
+            inputId.value = '';
+        }
+
+        async function carregarArtistas() {
+            try {
+                const response = await fetch(API_URL);
+                const artistas = await response.json();
+                tbody.innerHTML = '';
+                if (artistas.length === 0) { tbody.innerHTML = '<tr><td colspan="3">Nenhum artista.</td></tr>'; return; }
+
+                artistas.forEach(artista => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${artista.id}</td>
+                        <td>${artista.nome}</td>
+                        <td style="text-align: right;">
+                            <button class="btn btn-primary" onclick="abrirFormulario(${artista.id}, '${artista.nome}')">Editar</button>
+                            <button class="btn btn-danger" onclick="deletarArtista(${artista.id})">Excluir</button>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            } catch (error) { console.error(error); }
+        }
+
+        formArtista.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const id = inputId.value;
+            const method = id ? 'PUT' : 'POST';
+            const url = id ? `${API_URL}/${id}` : API_URL;
+
+            try {
+                const response = await fetch(url, {
+                    method: method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nome: inputNome.value })
+                });
+                if (response.ok) {
+                    fecharFormulario();
+                    carregarArtistas();
+                    Swal.fire({ icon: 'success', title: 'Salvo!', showConfirmButton: false, timer: 1000 });
+                }
+            } catch (error) { Swal.fire('Erro', 'Erro ao salvar.', 'error'); }
+        });
+
+        // --- DELETAR COM SWEETALERT ---
+        async function deletarArtista(id) {
+            Swal.fire({
+                title: 'Tem certeza?',
+                text: "Você não poderá reverter isso!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Sim, excluir!',
+                cancelButtonText: 'Cancelar'
+            }).then(async (result) => {
+                if (result.isConfirmed) {
+                    try {
+                        const response = await fetch(`${API_URL}/${id}`, { method: 'DELETE' });
+                        if (response.ok) {
+                            Swal.fire('Deletado!', 'O artista foi removido.', 'success');
+                            carregarArtistas();
+                        } else {
+                            Swal.fire('Erro!', 'Não foi possível deletar.', 'error');
+                        }
+                    } catch (error) { Swal.fire('Erro!', 'Erro de conexão.', 'error'); }
+                }
+            })
+        }
+    </script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/nav-dropdown.js"></script>
+    <script src="/js/acessibilidade.js"></script>
+</body>
+</html>

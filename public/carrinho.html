@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Carrinho</title>
+    <link rel="shortcut icon" href="img/logo.png" type="image/x-icon">
+    
+    <!-- CSS Específico do Carrinho -->
+    <link rel="stylesheet" href="css/carrinho.css">
+    <!-- CSS Principal -->
+    <link rel="stylesheet" href="css/Pop Divas Shop.css">
+    <link rel="stylesheet" href="/css/acessibilidade.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <!-- ADICIONADO: SWEETALERT2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+
+   <nav>
+        <input type="checkbox" id="menu-toggle" class="menu-toggle">
+        <label for="menu-toggle" class="menu-icon">&#9776;</label>
+        <ul>
+            <li><a href="/Pop Divas Shop.html"><img src="/img/logo.png" alt="Logo" width="15%"></a></li>
+            <li><a href="/Pop Divas Shop.html">Home</a></li>
+            <li class="dropdown">
+                <a href="#artistas" class="dropbtn">Artistas</a>
+                <ul class="dropdown-content" id="nav-artists-dropdown">
+                    <li><a href="#">Carregando...</a></li>
+                </ul>
+            </li>
+            <li><a href="/sobre.html">Sobre Nós</a></li>
+            <li>
+    <a href="/carrinho.html" title="Meu Carrinho">
+        <i class="fa-solid fa-cart-shopping" style="font-size: 20px;"></i>
+    </a>
+</li>
+            <li><a href="/login.html"><button class="btn-login">Login</button></a></li>
+        </ul>
+    </nav>
+
+  <main>
+      <section class="carrinho">
+         
+         <!-- Tabela de Produtos -->
+         <table>
+            <thead>
+                <tr>
+                    <th>Produto</th>
+                    <th>Quantidade</th>
+                    <th>Preço Unitário</th>
+                    <th>Total</th>
+                    <th>Ação</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- JS preenche aqui -->
+            </tbody>
+         </table>
+
+         <!-- Opções de Frete e Pagamento -->
+         <div class="carrinho-opcoes">
+             
+             <!-- 1. CÁLCULO DE FRETE -->
+             <div class="calculo-frete">
+                 <h3>Calcular Frete</h3>
+                 <input type="text" id="cep" placeholder="Digite seu CEP (00000-000)" maxlength="9">
+                 <button id="btn-calcular-frete" class="btn-login" style="font-size: 14px; padding: 5px 10px;">Calcular</button>
+                 <p id="msg-frete" style="color: #666; margin-top: 5px;"></p>
+             </div>
+
+             <!-- 2. FORMAS DE PAGAMENTO -->
+             <div class="formas-pagamento">
+                 <h3>Forma de Pagamento</h3>
+                 <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 10px;">
+                     
+                     <label style="cursor: pointer;">
+                         <input type="radio" name="pagamento" value="Pix" checked> 
+                         <strong>Pix (5% de Desconto)</strong> ⚡
+                     </label>
+                     
+                     <label style="cursor: pointer;">
+                         <input type="radio" name="pagamento" value="Cartão de Crédito"> 
+                         Cartão de Crédito
+                     </label>
+
+                     <div id="div-parcelamento" style="display: none; margin-left: 20px; padding: 10px; background-color: #f9f9f9; border-radius: 5px; border: 1px solid #eee;">
+                        <label for="parcelas" style="font-size: 14px; color: #333; display: block; margin-bottom: 5px;">Selecione as parcelas:</label>
+                        <select id="parcelas" style="padding: 5px; border-radius: 4px; border: 1px solid #ccc; width: 100%;">
+                            <!-- JS preenche aqui -->
+                        </select>
+                     </div>
+
+                     <label style="cursor: pointer;"><input type="radio" name="pagamento" value="Débito"> Cartão de Débito</label>
+                     <label style="cursor: pointer;"><input type="radio" name="pagamento" value="Boleto"> Boleto Bancário</label>
+                 </div>
+             </div>
+
+             <!-- 3. RESUMO DE VALORES -->
+             <div class="total-final">
+                <p>Subtotal: <span id="subtotal">R$ 0,00</span></p>
+                <p>Frete: <span id="valor-frete">R$ 0,00</span></p>
+                <p style="color: #2ecc71;">Desconto: <span id="valor-desconto">- R$ 0,00</span></p>
+                
+                <h3 style="border-top: 1px solid #ccc; padding-top: 10px; margin-top: 10px;">
+                    Total Final: <span id="total-final" style="color: #e74c3c;">R$ 0,00</span>
+                </h3>
+                
+                <button id="btn-finalizar" class="btn-login" style="margin-top: 15px; background-color: #2ecc71; color: white; width: 100%; border-radius: 5px;">
+                    Finalizar Compra
+                </button>
+             </div>
+
+         </div>
+     </section>
+  </main>
+  
+<!-- ================================================================== -->
+    <!-- FOOTER -->
+    <!-- ================================================================== -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>Contato</h4>
+                <p>Email: popdivasshop@gmail.com</p>
+                <p>Telefone: (19)34487-4576</p>
+            </div>
+            <div class="footer-section">
+                <h4>Endereço</h4>
+                <p>Loja 1</p>
+                <p>Endereço: Rua Bela Cintra, 222 - Avenida Paulista<br>São Paulo-SP</p>
+                <br>
+                <p>Loja 2</p>
+                <p>Endereço: Rua Maria Monteiro, 424 - Cambuí<br>Campinas-SP</p>
+            </div>
+            <div class="footer-section">
+                <h4>Siga-nos</h4>
+              <div class="social-links">
+    <!-- Facebook -->
+    <a href="https://www.facebook.com/profile.php?id=61569822038525" target="_blank" title="Facebook">
+        <i class="fa-brands fa-facebook"></i>
+    </a>
+    <!-- Instagram -->
+    <a href="https://www.instagram.com/popdivasshop/" target="_blank" title="Instagram">
+        <i class="fa-brands fa-instagram"></i>
+    </a>
+    <!-- Twitter/X -->
+    <a href="https://x.com/PopDivasShop" target="_blank" title="Twitter/X">
+        <i class="fa-brands fa-x-twitter"></i>
+    </a>
+</div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy;2025 Pop Divas Shop. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+     <!-- WIDGET DE ACESSIBILIDADE -->
+    <div class="acessibilidade-container">
+        <!-- AQUI ESTÁ A MUDANÇA: ÍCONE DE ACESSIBILIDADE -->
+        <button id="btn-voz" class="btn-acessibilidade" title="Acessibilidade: Ler site">
+            <i class="fa-solid fa-universal-access"></i>
+        </button>
+        
+        <button id="btn-parar-voz" class="btn-acessibilidade hidden" title="Parar" style="background-color: #c0392b; border-color: #fff; color: #fff;">
+            <i class="fa-solid fa-stop"></i>
+        </button>
+    </div>
+
+   <script src="/js/carrinho.js"></script>
+   <script src="/js/auth.js"></script>
+   <script src="/js/nav-dropdown.js"></script>
+   <script src="/js/acessibilidade.js"></script>
+</body>
+</html>

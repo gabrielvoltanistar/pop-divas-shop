@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vinil Smile - Katy Perry</title>
+    <link rel="shortcut icon" href="img/logo.png" type="image/x-icon">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- ... (seu menu de navegação continua o mesmo) ... -->
+    <nav>
+        <input type="checkbox" id="menu-toggle" class="menu-toggle">
+        <label for="menu-toggle" class="menu-icon">&#9776;</label>
+        <ul>
+            <li><a href="Pop Divas Shop.html"><img src="img/logo.png" alt="Logo" width="15%"></a></li>
+            <li><a href="Pop Divas Shop.html">Home</a></li>
+            <li class="dropdown">
+                <a href="#artistas" class="dropbtn">Artistas</a>
+                <ul class="dropdown-content">
+                    <li><a href="ArianaPag.html">Ariana Grande</a></li>
+                    <li><a href="katypag.html">Katy perry</a></li>
+                    <li><a href="ladygagapag.html">Lady Gaga</a></li>
+                    </ul>
+                </li>
+                <li><a href="sobre.html">Sobre Nós</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="carrinho.html">Carrinho</a></li>
+                <li><a href="login.html"><button class="btn-login">Login</button></a></li>
+            </ul>
+    </nav>
+
+<main>
+    <!-- MUDANÇA: Estrutura HTML padronizada e limpa -->
+     <section class="produto">
+          <div class="imagens-produto">
+             <img src="" alt="Capa do Vinil Smile" class="imagem-principal" id="imagem-principal">
+            <div class="miniaturas"></div> <!-- O JS irá preencher aqui -->
+          </div>
+
+          <div class="detalhes-produto">
+             <h2></h2>
+              <p class="descricao"></p>
+               <p class="preco"></p>
+               
+                <form class="opcoes-compra" id="form-compra">
+                    <!-- O JS irá esconder estes dois elementos -->
+                    <label for="versao-select">Versão:</label>
+                    <select id="versao-select"></select>
+                    
+                     <label for="quantidade">Quantidade:</label>
+                     <select id="quantidade">
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                     </select>
+                     
+                     <button type="submit">Comprar</button>
+                </form>
+          </div>
+     </section>
+     
+     <!-- ... (sua seção de comentários continua a mesma) ... -->
+      <section class="comentarios">
+        <h3>Comentários dos cliente</h3>
+         <div class="comentario">
+             <img src="img/Riquenitto.png" alt="postions foto" class="foto-usuario">
+              <p><strong>Riquenitto</strong> Entrega super rápida e otimo atendimento comprei o box da katy perry e o vinil do smile, super Recomendo essa loja!</p>
+         </div>
+          <div class="comentario">
+             <img src="img/Niel chris.png" alt="foto de niel" class="foto-usuario">
+              <p><strong>Niel Chris:</strong> Amei os produtos todos vieram super bem embalados, comprei o vinil do smile e do art pop lindos demais e o material é de boa qualidade.</p>
+          </div>
+      </section>
+</main>
+
+<!-- 1. BLOCO DE DADOS CORRIGIDO -->
+<script>
+    const pageProductData = [
+        {
+            id: "kpSmileVinil", // ID único do produto
+            titulo: "Vinil Katy Perry - Smile (Standard)",
+            descricao: "Lançado em 2020, Smile é o sexto álbum de estúdio de Katy Perry. Uma jornada em direção à luz, com histórias de resiliência, esperança e amor.",
+            preco: "R$ 199,99",
+            imagem: "img/katy perry smile vinil.png", // Imagem principal (frente)
+            
+            // NOVO: Array com as imagens adicionais de visualização
+            additionalImages: [
+                "img/Smile alt.png" // Imagem da parte de trás
+            ]
+        }
+    ];
+</script>
+
+<!-- 2. CHAMADA PARA O SCRIPT DE LÓGICA UNIVERSAL ATUALIZADO -->
+<script src="product-logic.js"></script>
+
+<!-- ... (seu footer continua o mesmo) ... -->
+   <footer>
+    <div class="footer-container">
+        <div class="footer-section">
+            <h4>Contato</h4>
+            <p>Email: popdivasshop@gmail.com</p>
+            <p>Telefone: (19)34487-4576</p>
+        </div>
+        <div class="footer-section">
+            <h4>Endereço</h4>
+            <p>Loja 1</p>
+            <p>Endereço: Rua Bela Cintra, 222 - Avenida Paulista<br>São Paulo-SP</p>
+            <br>
+            <p>Loja 2</p>
+            <p>Endereço: Rua Maria Monteiro, 424 - Cambuí<br>Campinas-SP</p>
+        </div>
+        <div class="footer-section">
+            <h4>Siga-nos</h4>
+            <div class="social-links">
+                <a href="https://www.facebook.com/profile.php?id=61569822038525">Facebook</a><br></br>
+                <a href="https://www.instagram.com/popdivasshop/">Instagram</a><br></br>
+                <a href="https://x.com/PopDivasShop">Twitter/X</a><br></br>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy;2025 Pop Divas Shop. Todos os direitos reservados.</p>
+    </div>
+</footer>
+    
+</body>
+</html>
